@@ -1,0 +1,8 @@
+# backend/.dockerignore
+# 이미지 용량을 줄이고 민감 정보를 제외합니다.
+node_modules
+npm-debug.log
+.git
+.gitignore
+.vscode
+.env             #보안 필수: 환경 변수 파일을 컨테이너에 포함시키지 않습니다.

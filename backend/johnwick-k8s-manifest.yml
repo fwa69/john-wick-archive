@@ -1,0 +1,56 @@
+# johnwick-k8s-manifest.yml
+
+# --- 1. Deployment 정의: 컨테이너 실행 및 복제본 관리 ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: johnwick-backend-deployment
+  labels:
+    app: johnwick-backend
+spec:
+  # ★ 고가용성(High Availability) 확보를 위해 3개의 복제본 유지
+  replicas: 3 
+  selector:
+    matchLabels:
+      app: johnwick-backend
+  template:
+    metadata:
+      labels:
+        app: johnwick-backend
+    spec:
+      containers:
+      - name: johnwick-backend
+        # Docker Hub에 푸시된 이미지 경로를 사용합니다.
+        image: your_dockerhub_id/johnwick-backend:latest 
+        ports:
+        - containerPort: 3000
+        env: # ★ 환경 변수 (DB 정보는 K8s Secrets로 주입해야 함을 강조)
+        - name: DB_HOST
+          value: mysql-service # K8s 내부 MySQL 서비스 주소
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: password
+
+---
+
+# --- 2. Service 정의: 외부 접속 및 로드 밸런싱 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: johnwick-backend-service
+spec:
+  # 외부 접근 및 로드 밸런싱 제공
+  type: LoadBalancer 
+  ports:
+  - port: 80 # 외부에서 접속하는 포트 (클린 URL)
+    targetPort: 3000 # 컨테이너 내부 포트 (Node.js)
+    protocol: TCP
+  selector:
+    app: johnwick-backend

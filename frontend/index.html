@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JohnWick series</title>
     <link rel="stylesheet" href="style.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity"></script>
     <style>
         /* [기존 스타일] Auth Links */
         .auth-links {
@@ -60,6 +65,137 @@
         }
     </style>
 </head>
+<script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // ★ TensorFlow 악플 탐지 임계값 (0.9 이상이면 악플로 간주)
+    const THRESHOLD = 0.9;
+
+    function ReviewSystem() {
+        const [reviews, setReviews] = useState([]);
+        const [text, setText] = useState("");
+        const [name, setName] = useState("");
+        const [loading, setLoading] = useState(false);
+        const [aiStatus, setAiStatus] = useState("AI 모델 로딩 중...");
+
+        // 1. 처음 켜질 때 리뷰 목록 가져오기 & AI 모델 준비
+        useEffect(() => {
+            fetchReviews();
+            // TensorFlow 모델 미리 로드 (성능 최적화)
+            toxicity.load(THRESHOLD).then(model => {
+                window.aiModel = model; // 전역 변수에 저장
+                setAiStatus("AI 감시 시스템 작동 중 (클린봇)");
+            });
+        }, []);
+
+        const fetchReviews = async () => {
+            try {
+                // 백엔드에서 리뷰 가져오기
+                const res = await fetch('/api/reviews/johnwick1');
+                const data = await res.json();
+                setReviews(data);
+            } catch (err) { console.error(err); }
+        };
+
+        // 2. 댓글 등록 버튼 클릭 시 (핵심 기능!)
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+            if (!text || !name) return alert("이름과 내용을 입력하세요.");
+
+            setLoading(true);
+
+            // ★ [TensorFlow.js] 악플 탐지 로직 ★
+            if (window.aiModel) {
+                console.log("AI 분석 시작...");
+                const predictions = await window.aiModel.classify([text]);
+                
+                // 결과 분석: 하나라도 'true'가 나오면 악플
+                const isToxic = predictions.some(p => p.results[0].match);
+
+                if (isToxic) {
+                    alert("🚨 [AI 경고] 부정적인 언어(욕설/공격)가 감지되어 등록이 차단되었습니다.");
+                    setLoading(false);
+                    return; // 등록 중단 (서버로 안 보냄)
+                }
+            }
+
+            // 3. 악플이 아니면 서버로 전송 (MongoDB)
+            try {
+                const res = await fetch('/api/reviews', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        movieId: 'johnwick1',
+                        authorName: name,
+                        text: text,
+                        rating: 5
+                    })
+                });
+                if (res.ok) {
+                    setText(""); // 입력창 비우기
+                    fetchReviews(); // 목록 새로고침
+                    alert("리뷰가 등록되었습니다!");
+                }
+            } catch (err) {
+                alert("등록 실패");
+            }
+            setLoading(false);
+        };
+
+        // UI 렌더링 (JSX)
+        return (
+            <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+                <h2 style={{ color: '#cbe4de', borderBottom: '2px solid #d4af37', paddingBottom: '10px' }}>
+                    CONSORTIUM MESSAGES (MongoDB + React)
+                </h2>
+                <p style={{ color: '#00ff00', fontSize: '0.9rem', marginBottom: '20px' }}>
+                    🤖 {aiStatus}
+                </p>
+
+                {/* 입력 폼 */}
+                <form onSubmit={handleSubmit} style={{ marginBottom: '30px', background: '#222', padding: '20px', borderRadius: '10px' }}>
+                    <input 
+                        type="text" 
+                        placeholder="Codename (Name)" 
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        style={{ width: '100%', padding: '10px', marginBottom: '10px', background: '#333', border: 'none', color: 'white' }}
+                    />
+                    <textarea 
+                        placeholder="Leave a message... (AI가 욕설을 필터링합니다)" 
+                        value={text}
+                        onChange={(e) => setText(e.target.value)}
+                        style={{ width: '100%', height: '80px', padding: '10px', marginBottom: '10px', background: '#333', border: 'none', color: 'white' }}
+                    />
+                    <button 
+                        type="submit" 
+                        disabled={loading}
+                        style={{ background: '#d4af37', color: 'black', border: 'none', padding: '10px 20px', fontWeight: 'bold', cursor: 'pointer', width: '100%' }}
+                    >
+                        {loading ? "AI Analyzing..." : "SEND MESSAGE"}
+                    </button>
+                </form>
+
+                {/* 리뷰 목록 */}
+                <div>
+                    {reviews.map((review) => (
+                        <div key={review._id} style={{ borderBottom: '1px solid #444', padding: '15px 0' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
+                                <strong style={{ color: '#cbe4de' }}>{review.authorName}</strong>
+                                <span style={{ color: '#666', fontSize: '0.8rem' }}>{new Date(review.createdAt).toLocaleDateString()}</span>
+                            </div>
+                            <p style={{ color: '#ddd' }}>{review.text}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
+
+    // React를 화면에 그리기
+    const root = ReactDOM.createRoot(document.getElementById('react-reviews-root'));
+    root.render(<ReviewSystem />);
+</script>
 <body>
     <header class="header">
         <h1 class="Britz">JohnWick Series</h1>
@@ -96,8 +232,10 @@
 
             </div>
         </div>
-    </main>
+    </main><section class="movie-info">
+    </section>
 
+<div id="react-reviews-root" style="padding: 40px; background-color: #111; color: #fff;"></div>
     <div style="text-align: center; margin-top: 50px; color: #777;">
         <p style="font-size: 0.8em;">※ 일부 코드 구조는 [W3C]를 참고하였습니다.</p>
         <p style="font-size: 0.8em;">※ 일부 코드 구조는 [devRasen youtube]를 참고하였습니다.</p>
