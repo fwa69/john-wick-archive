@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Wick: Ballerina</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header class="header">
+      <h1 class="Britz"><a href="index.html">John Wick : Ballerina</a></h1>
+    </header>
+
+    <section class="img-slider">
+      <div class="slider-container">
+        <div class="slide"><img src="Card5/1.jpg" alt="Ballerina 1"></div>
+        <div class="slide"><img src="Card5/2.jpg" alt="Ballerina 2"></div>
+        <div class="slide"><img src="Card5/3.jpg" alt="Ballerina 3"></div>
+        <div class="slide"><img src="Card5/4.jpg" alt="Ballerina 4"></div>
+      </div>
+    </section>
+
+    <section class="movie-info">
+      <h1>영화 개요</h1>
+      <h3>루스카 로마의 암살자 이브 마카로가 가족의 복수를 위해 나서는 세계관 확장작</h3>
+      <ul>
+        <li><b>감독:</b> 렌 와이즈먼</li>
+        <li><b>장르:</b> 액션, 스릴러</li>
+        <li><b>개봉:</b> 2025년</li>
+      </ul>
+    </section>
+
+    <div class="box-office">
+      <h2>영화 소개</h2>
+      <p>전설적인 킬러 '존 윅'을 배출한 암살자 양성 조직 '루스카 로마'에서 혹독한 훈련을 거쳐 발레리나이자 킬러로 성장한 '이브 마카로(아나 데 아르마스)'. 어린 시절 자신의 눈앞에서 살해당한 아버지의 복수를 벼르던 그녀는, 임무 수행 중 아버지를 죽인 자들과 연결된 거대한 암살 교단의 정체를 포착하게 됩니다. 조직의 만류와 오랜 휴전 협정마저 뒤로한 채 복수의 방아쇠를 당긴 이브는 곧 전 세계 킬러들의 표적이 되고, 핏빛 복수극의 한가운데서 전설의 암살자 '존 윅'과 마주하게 됩니다.</p>
+    </div>
+
+    <div class="main_cont">
+      <h1 class="con">등장인물</h1>
+    </div>
+
+    <div class="card-container"></div>
+
+    <div class="box-office">
+      <h2>아카이브 노트</h2>
+      <p>《존 윅》 세계관의 첫 극장판 스핀오프로서 기존 팬층의 기대를 모았으나, 본편만큼의 폭발적인 화력을 이어가지는 못했다. 전국 관객 집계는 약 32만 명(글로벌 약 1억 3,700만 달러) 수준에 머물렀다. 본편의 주인공 키아누 리브스의 비중이 조연급으로 줄어들면서 대중적인 유입이 다소 제한적이었으나, 아나 데 아르마스의 강렬한 액션 연기로 액션 마니아층에서는 호평을 이끌어냈다.</p>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const movieNum = 5;
+        const cardContainer = document.querySelector(".card-container");
+        if (!cardContainer) return;
+
+        try {
+          const res = await fetch("./data/characters.json");
+          if (!res.ok) throw new Error("data/characters.json 파일을 불러오지 못했습니다.");
+          const allCharacters = await res.json();
+          const movieChars = allCharacters.filter(
+            (c) => Array.isArray(c.appearances) && c.appearances.includes(movieNum)
+          );
+
+          const factions = ["ALL", ...new Set(movieChars.map((c) => c.faction).filter(Boolean))];
+          const filterBar = document.createElement("div");
+          filterBar.className = "character-filter-bar";
+          filterBar.style.cssText =
+            "display:flex; flex-direction:column; align-items:center; gap:12px; margin:20px auto 28px; max-width:1040px; padding:0 16px;";
+          filterBar.innerHTML = `
+            <input
+              type="text"
+              id="char-search"
+              placeholder="인물명, 영문명, 배우 검색..."
+              style="width:100%; max-width:340px; padding:10px 16px; border-radius:8px; border:1px solid #444; background:#1e1e1e; color:#cbe4de; font-size:0.95rem; outline:none;"
+            />
+            <div id="faction-buttons" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
+              ${factions
+                .map(
+                  (f) => `
+                  <button
+                    type="button"
+                    data-faction="${f}"
+                    class="faction-btn"
+                    style="padding:8px 14px; border-radius:6px; border:1px solid #d4af37; background:${
+                      f === "ALL" ? "#d4af37" : "transparent"
+                    }; color:${f === "ALL" ? "#121212" : "#cbe4de"}; cursor:pointer; font-weight:bold; font-size:0.85rem; white-space:nowrap;"
+                  >
+                    ${f === "ALL" ? "전체 소속" : f}
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          `;
+          cardContainer.parentNode.insertBefore(filterBar, cardContainer);
+
+          let currentFaction = "ALL";
+          let currentQuery = "";
+
+          const getCardImage = (char) =>
+            (char.cardImgByMovie && char.cardImgByMovie[String(movieNum)]) || char.cardImg;
+
+          function renderCards() {
+            const q = currentQuery.trim().toLowerCase();
+            const filtered = movieChars.filter((c) => {
+              const matchFaction = currentFaction === "ALL" || c.faction === currentFaction;
+              const matchQuery =
+                !q ||
+                (c.name && c.name.toLowerCase().includes(q)) ||
+                (c.enName && c.enName.toLowerCase().includes(q)) ||
+                (c.actor && c.actor.toLowerCase().includes(q)) ||
+                (c.faction && c.faction.toLowerCase().includes(q));
+              return matchFaction && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+              cardContainer.innerHTML = `<p style="color:#888; padding:24px;">조건에 맞는 등장인물이 없습니다.</p>`;
+              return;
+            }
+
+            cardContainer.innerHTML = filtered
+              .map(
+                (c) => `
+                <div class="card">
+                  <a href="character.html?id=${encodeURIComponent(c.id)}&from=${movieNum}">
+                    <img src="${getCardImage(c)}" alt="${c.name}" />
+                  </a>
+                  <div class="container">
+                    <h2><b>${c.name}</b></h2>
+                    <p>${c.actor || ""}</p>
+                    <span style="display:inline-block; margin-top:6px; font-size:12px; color:#d4af37;">${c.faction || ""}</span>
+                  </div>
+                </div>
+              `
+              )
+              .join("");
+          }
+
+          filterBar.querySelector("#char-search").addEventListener("input", (e) => {
+            currentQuery = e.target.value;
+            renderCards();
+          });
+
+          filterBar.querySelectorAll(".faction-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              currentFaction = btn.dataset.faction;
+              filterBar.querySelectorAll(".faction-btn").forEach((b) => {
+                const active = b.dataset.faction === currentFaction;
+                b.style.background = active ? "#d4af37" : "transparent";
+                b.style.color = active ? "#121212" : "#cbe4de";
+              });
+              renderCards();
+            });
+          });
+
+          renderCards();
+        } catch (err) {
+          console.error(err);
+          cardContainer.innerHTML = `<p style="color:#ff6b6b; padding:20px;">${err.message}</p>`;
+        }
+      });
+    </script>
+</body>
+</html>

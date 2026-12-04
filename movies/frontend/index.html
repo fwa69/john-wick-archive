@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JohnWick series</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="Britz">JohnWick Series</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="movie-cards">
+                <a href="johnwick1.html" class="card">
+                    <img src="image/johnwick.jpg" alt="johnwick" />
+                    <div class="content"></div>
+                </a>
+
+                <a href="johnwick2.html" class="card">
+                    <img src="image/johnwick2.jpg" alt="johnwick2" />
+                    <div class="content"></div>
+                </a>
+
+                <a href="johnwick3.html" class="card">
+                    <img src="image/johnwick3.jpg" alt="johnwick3" />
+                    <div class="content"></div>
+                </a>
+
+                <a href="johnwick4.html" class="card">
+                    <img src="image/johnwick4.jpg" alt="johnwick4" />
+                    <div class="content"></div>
+                </a>
+
+                <a href="johnwick5.html" class="card">
+                    <img src="image/johnwick5.jpg" alt="johnwick5" />
+                    <div class="content"></div>
+                </a>
+            </div>
+        </div>
+    </main>
+    <section id="world-archive-tools" style="max-width: 1520px; width: 96%; margin: 28px auto 48px; padding: 28px; background: #181818; border: 1px solid #2c2c2c; border-radius: 12px;">
+    <!-- 상단 탭 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid #2e2e2e; padding-bottom: 14px;">
+        <button id="tab-bounty-btn" type="button" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #d4af37; background: #d4af37; color: #121212; font-weight: 700; cursor: pointer;">
+            🎯 CONTINENTAL BOUNTY LOG
+        </button>
+        <button id="tab-relations-btn" type="button" style="padding: 10px 18px; border-radius: 8px; border: 1px solid #d4af37; background: transparent; color: #d4af37; font-weight: 700; cursor: pointer;">
+            🕸️ SYNDICATE RELATIONS
+        </button>
+    </div>
+
+    <!-- 1) 콘티넨탈 현상금 컨셉 리뷰 -->
+    <div id="panel-bounty">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 18px;">
+            <div>
+                <h2 style="color: #d4af37; font-size: 1.35rem; letter-spacing: 1px;">CONTINENTAL BOUNTY &amp; CONTRACT BOARD</h2>
+                <p style="color: #9fb3ae; font-size: 0.9rem; margin-top: 4px;">작품 감상평을 현상금 의뢰·기록 형태로 남겨보세요.</p>
+            </div>
+            <select id="bounty-filter-chapter" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #3a3a3a; background: #121212; color: #cbe4de;">
+                <option value="ALL">전체 챕터</option>
+                <option value="1">Chapter 1</option>
+                <option value="2">Chapter 2</option>
+                <option value="3">Chapter 3</option>
+                <option value="4">Chapter 4</option>
+                <option value="5">Ballerina (Ch.5)</option>
+            </select>
+        </div>
+
+        <form id="bounty-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; background: #121212; padding: 18px; border-radius: 10px; border: 1px solid #262626; margin-bottom: 22px;">
+            <input id="bounty-codename" type="text" placeholder="코드네임 (예: Baba Yaga)" required style="padding: 10px 12px; border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #fff;" />
+            <select id="bounty-chapter" style="padding: 10px 12px; border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #fff;">
+                <option value="1">Chapter 1 (2014)</option>
+                <option value="2">Chapter 2 (2017)</option>
+                <option value="3">Chapter 3 (2019)</option>
+                <option value="4">Chapter 4 (2023)</option>
+                <option value="5">Ballerina (2025)</option>
+            </select>
+            <select id="bounty-tier" style="padding: 10px 12px; border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #d4af37; font-weight: 700;">
+                <option value="$2,000,000">$2,000,000 · MARKER</option>
+                <option value="$7,000,000">$7,000,000 · CONTRACT</option>
+                <option value="$14,000,000">$14,000,000 · EXCOMMUNICAADO</option>
+                <option value="OPEN CONTRACT">OPEN CONTRACT</option>
+            </select>
+            <input id="bounty-note" type="text" placeholder="현상금 사유 / 한줄 리뷰를 입력하세요..." required style="grid-column: 1 / -1; padding: 11px 12px; border-radius: 6px; border: 1px solid #333; background: #1e1e1e; color: #fff;" />
+            <button type="submit" style="grid-column: 1 / -1; padding: 11px 16px; border-radius: 6px; border: none; background: #d4af37; color: #121212; font-weight: 700; cursor: pointer; letter-spacing: 0.5px;">
+                + 현상금 기록 등록
+            </button>
+        </form>
+
+        <div id="bounty-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;"></div>
+    </div>
+
+    <!-- 2) 인물 관계도 -->
+    <div id="panel-relations" style="display: none;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px;">
+            <div>
+                <h2 style="color: #d4af37; font-size: 1.35rem; letter-spacing: 1px;">UNDERWORLD RELATIONSHIP MAP</h2>
+                <p style="color: #9fb3ae; font-size: 0.9rem; margin-top: 4px;">인물을 클릭하면 연결된 관계와 상세 프로필을 확인할 수 있습니다.</p>
+            </div>
+            <div id="rel-chapter-filters" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" data-ch="ALL" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: #d4af37; color: #121212; font-weight: 700; cursor: pointer;">ALL</button>
+                <button type="button" data-ch="1" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: transparent; color: #cbe4de; font-weight: 700; cursor: pointer;">Ch.1</button>
+                <button type="button" data-ch="2" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: transparent; color: #cbe4de; font-weight: 700; cursor: pointer;">Ch.2</button>
+                <button type="button" data-ch="3" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: transparent; color: #cbe4de; font-weight: 700; cursor: pointer;">Ch.3</button>
+                <button type="button" data-ch="4" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: transparent; color: #cbe4de; font-weight: 700; cursor: pointer;">Ch.4</button>
+                <button type="button" data-ch="5" class="rel-ch-btn" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #d4af37; background: transparent; color: #cbe4de; font-weight: 700; cursor: pointer;">Ballerina</button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 18px; align-items: start;">
+            <div id="rel-nodes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; background: #121212; padding: 18px; border-radius: 10px; border: 1px solid #262626;"></div>
+            <aside id="rel-detail-box" style="background: #121212; padding: 18px; border-radius: 10px; border: 1px solid #d4af37; min-height: 220px;">
+                <p style="color: #888; font-size: 0.9rem;">인물 노드를 선택하면 관계 정보가 표시됩니다.</p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<script>
+(() => {
+    const STORAGE_KEY = "jw_continental_bounties_v1";
+    const chapterNames = {
+        1: "Chapter 1",
+        2: "Chapter 2",
+        3: "Chapter 3",
+        4: "Chapter 4",
+        5: "Ballerina"
+    };
+
+    // 탭 전환
+    const tabBountyBtn = document.getElementById("tab-bounty-btn");
+    const tabRelBtn = document.getElementById("tab-relations-btn");
+    const panelBounty = document.getElementById("panel-bounty");
+    const panelRel = document.getElementById("panel-relations");
+
+    function activateTab(mode) {
+        const isBounty = mode === "bounty";
+        panelBounty.style.display = isBounty ? "block" : "none";
+        panelRel.style.display = isBounty ? "none" : "block";
+
+        tabBountyBtn.style.background = isBounty ? "#d4af37" : "transparent";
+        tabBountyBtn.style.color = isBounty ? "#121212" : "#d4af37";
+        tabRelBtn.style.background = !isBounty ? "#d4af37" : "transparent";
+        tabRelBtn.style.color = !isBounty ? "#121212" : "#d4af37";
+    }
+
+    tabBountyBtn?.addEventListener("click", () => activateTab("bounty"));
+    tabRelBtn?.addEventListener("click", () => activateTab("relations"));
+
+    // 1) 콘티넨탈 현상금 리뷰 로직
+    const defaultBounties = [
+        {
+            id: "seed-1",
+            codename: "Viggo Tarasov",
+            chapter: "1",
+            tier: "$2,000,000",
+            note: "개와 차를 건드린 대가. 액션 문법과 세계관의 시작을 가장 선명하게 보여준 1편.",
+            createdAt: "2026-12-04"
+        },
+        {
+            id: "seed-2",
+            codename: "The Director",
+            chapter: "5",
+            tier: "$7,000,000",
+            note: "루스카 로마의 훈련과 '키키모라' 스타일이 이어지며 3~4편 사이 서사를 확장하는 발레리나 챕터.",
+            createdAt: "2026-12-04"
+        }
+    ];
+
+    function loadBounties() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultBounties));
+                return [...defaultBounties];
+            }
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [...defaultBounties];
+        } catch {
+            return [...defaultBounties];
+        }
+    }
+
+    function saveBounties(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    const bountyForm = document.getElementById("bounty-form");
+    const bountyList = document.getElementById("bounty-list");
+    const bountyFilter = document.getElementById("bounty-filter-chapter");
+
+    function renderBounties() {
+        if (!bountyList) return;
+        const filterVal = bountyFilter?.value || "ALL";
+        const items = loadBounties().filter((b) => filterVal === "ALL" || String(b.chapter) === filterVal);
+
+        if (items.length === 0) {
+            bountyList.innerHTML = `<p style="color:#888; padding:12px;">해당 챕터에 등록된 현상금 기록이 없습니다.</p>`;
+            return;
+        }
+
+        bountyList.innerHTML = items
+            .map(
+                (b) => `
+                <article style="background:#121212; border:1px solid #2b2b2b; border-left:4px solid #d4af37; border-radius:8px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                            <span style="color:#d4af37; font-weight:800; font-size:0.95rem;">${escapeHtml(b.tier)}</span>
+                            <span style="font-size:0.78rem; padding:3px 8px; border-radius:999px; background:#222; color:#cbe4de;">${escapeHtml(chapterNames[b.chapter] || "Chapter")}</span>
+                        </div>
+                        <strong style="display:block; color:#fff; font-size:1.02rem; margin-bottom:6px;">CODENAME: ${escapeHtml(b.codename)}</strong>
+                        <p style="color:#cfd9d6; font-size:0.9rem; line-height:1.45;">${escapeHtml(b.note)}</p>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#777; border-top:1px solid #222; padding-top:8px;">
+                        <span>${escapeHtml(b.createdAt)}</span>
+                        <button type="button" data-del-id="${escapeHtml(b.id)}" class="bounty-del-btn" style="background:transparent; border:none; color:#ff7b7b; cursor:pointer; font-size:0.78rem;">삭제</button>
+                    </div>
+                </article>
+            `
+            )
+            .join("");
+
+        bountyList.querySelectorAll(".bounty-del-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const targetId = btn.getAttribute("data-del-id");
+                const next = loadBounties().filter((item) => item.id !== targetId);
+                saveBounties(next);
+                renderBounties();
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    bountyForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const codename = document.getElementById("bounty-codename")?.value.trim();
+        const chapter = document.getElementById("bounty-chapter")?.value || "1";
+        const tier = document.getElementById("bounty-tier")?.value || "$2,000,000";
+        const note = document.getElementById("bounty-note")?.value.trim();
+        if (!codename || !note) return;
+
+        const current = loadBounties();
+        current.unshift({
+            id: `b-${Date.now()}`,
+            codename,
+            chapter,
+            tier,
+            note,
+            createdAt: new Date().toISOString().slice(0, 10)
+        });
+        saveBounties(current);
+        bountyForm.reset();
+        renderBounties();
+    });
+
+    bountyFilter?.addEventListener("change", renderBounties);
+    renderBounties();
+
+    // 2) 인물 관계도 로직 (data/characters.json 연동)
+    const nodesGrid = document.getElementById("rel-nodes-grid");
+    const detailBox = document.getElementById("rel-detail-box");
+    const chButtons = document.querySelectorAll(".rel-ch-btn");
+
+    let allChars = [];
+    let selectedChapter = "ALL";
+    let selectedCharId = null;
+
+    function isRelated(sourceChar, targetChar) {
+        if (!sourceChar || !targetChar || sourceChar.id === targetChar.id) return false;
+        const relText = String(sourceChar.meta?.relations || "");
+        const namePart = (targetChar.name || "").split(" ")[0];
+        const enPart = (targetChar.enName || "").split(" ")[0];
+        return (
+            (namePart && relText.includes(namePart)) ||
+            (enPart && relText.toLowerCase().includes(enPart.toLowerCase()))
+        );
+    }
+
+    function renderDetail(char) {
+        if (!detailBox) return;
+        if (!char) {
+            detailBox.innerHTML = `<p style="color:#888; font-size:0.9rem;">인물 노드를 선택하면 관계 정보가 표시됩니다.</p>`;
+            return;
+        }
+
+        const connected = allChars.filter((other) => isRelated(char, other) || isRelated(other, char));
+        const appBadges = (char.appearances || [])
+            .map((n) => `<span style="padding:2px 7px; border-radius:4px; background:#222; color:#d4af37; font-size:0.75rem;">${escapeHtml(chapterNames[n] || `Ch.${n}`)}</span>`)
+            .join(" ");
+
+        detailBox.innerHTML = `
+            <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+                <img src="${escapeHtml(char.cardImg || "")}" alt="${escapeHtml(char.name)}" style="width:54px; height:72px; object-fit:cover; border-radius:6px; border:1px solid #3a3a3a;" />
+                <div>
+                    <h3 style="color:#fff; font-size:1.1rem;">${escapeHtml(char.name)}</h3>
+                    <p style="color:#9fb3ae; font-size:0.82rem;">${escapeHtml(char.actor || "")} · ${escapeHtml(char.faction || "")}</p>
+                    <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:4px;">${appBadges}</div>
+                </div>
+            </div>
+            <p style="color:#d4af37; font-size:0.82rem; font-weight:700; margin-bottom:4px;">기록된 관계</p>
+            <p style="color:#ddd; font-size:0.88rem; line-height:1.45; margin-bottom:12px;">${escapeHtml(char.meta?.relations || "등록된 관계 정보 없음")}</p>
+            <p style="color:#9fb3ae; font-size:0.82rem; font-weight:700; margin-bottom:6px;">연결된 인물 (${connected.length}명)</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+                ${
+                    connected.length
+                        ? connected
+                              .map(
+                                  (c) =>
+                                      `<button type="button" data-pick-id="${escapeHtml(c.id)}" class="rel-jump-btn" style="padding:4px 9px; border-radius:5px; border:1px solid #444; background:#1c1c1c; color:#cbe4de; font-size:0.8rem; cursor:pointer;">${escapeHtml(c.name)}</button>`
+                              )
+                              .join("")
+                        : `<span style="color:#666; font-size:0.8rem;">직접 매칭된 노드 없음</span>`
+                }
+            </div>
+            <a href="character.html?id=${encodeURIComponent(char.id)}" style="display:inline-block; padding:8px 14px; border-radius:6px; background:#d4af37; color:#121212; font-weight:700; text-decoration:none; font-size:0.85rem;">
+                상세 프로필 보기 →
+            </a>
+        `;
+
+        detailBox.querySelectorAll(".rel-jump-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                selectedCharId = btn.getAttribute("data-pick-id");
+                renderMap();
+            });
+        });
+    }
+
+    function renderMap() {
+        if (!nodesGrid) return;
+        const visibleChars = allChars.filter(
+            (c) => selectedChapter === "ALL" || (Array.isArray(c.appearances) && c.appearances.includes(Number(selectedChapter)))
+        );
+        const activeChar = allChars.find((c) => c.id === selectedCharId) || null;
+
+        nodesGrid.innerHTML = visibleChars
+            .map((c) => {
+                const isSelected = activeChar && activeChar.id === c.id;
+                const isLink = activeChar && !isSelected && (isRelated(activeChar, c) || isRelated(c, activeChar));
+                const borderCol = isSelected ? "#ffd54f" : isLink ? "#4dd0e1" : "#2d2d2d";
+                const bgCol = isSelected ? "#262111" : isLink ? "#112226" : "#181818";
+
+                return `
+                    <button type="button" data-char-id="${escapeHtml(c.id)}" class="rel-node-btn" style="text-align:left; padding:10px; border-radius:8px; border:1.5px solid ${borderCol}; background:${bgCol}; color:#cbe4de; cursor:pointer; transition:0.2s;">
+                        <div style="font-weight:700; font-size:0.92rem; color:#fff;">${escapeHtml(c.name)}</div>
+                        <div style="font-size:0.75rem; color:#d4af37; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(c.faction || "")}</div>
+                        <div style="font-size:0.72rem; color:#888; margin-top:4px;">${isLink ? "🔗 연결됨" : isSelected ? "★ 선택됨" : (c.appearances || []).map((n) => `Ch.${n}`).join(" ")}</div>
+                    </button>
+                `;
+            })
+            .join("");
+
+        nodesGrid.querySelectorAll(".rel-node-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const clickedId = btn.getAttribute("data-char-id");
+                selectedCharId = selectedCharId === clickedId ? null : clickedId;
+                renderMap();
+            });
+        });
+
+        renderDetail(activeChar);
+    }
+
+    chButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            selectedChapter = btn.getAttribute("data-ch") || "ALL";
+            chButtons.forEach((b) => {
+                const active = b.getAttribute("data-ch") === selectedChapter;
+                b.style.background = active ? "#d4af37" : "transparent";
+                b.style.color = active ? "#121212" : "#cbe4de";
+            });
+            renderMap();
+        });
+    });
+
+    fetch("./data/characters.json")
+        .then((r) => (r.ok ? r.json() : []))
+        .then((data) => {
+            if (Array.isArray(data)) {
+                allChars = data;
+                selectedCharId = data[0]?.id || null;
+                renderMap();
+            }
+        })
+        .catch(() => {
+            if (nodesGrid) {
+                nodesGrid.innerHTML = `<p style="color:#ff8a80; font-size:0.88rem;">data/characters.json을 불러오지 못했습니다. 로컬 서버 환경에서 열어주세요.</p>`;
+            }
+        });
+})();
+</script>
+    <button id="top-btn" title="Go to top">⬆ TOP</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

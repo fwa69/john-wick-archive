@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Wick 1</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header class="header">
+      <h1 class="Britz"><a href="index.html">John Wick </a></h1>
+    </header>
+    <section class="img-slider">
+      <div class="slider-container">
+        <div class="slide">
+          <img src="Card1/1.jpg">
+        </div>
+        <div class="slide">
+          <img src="Card1/2.jpg">
+        </div>
+        <div class="slide">
+          <img src="Card3/3.jpg">
+        </div>
+        <div class="slide">
+          <img src="Card1/4.jpg">
+        </div>
+      </div>
+    </section>
+    <section class="movie-info">
+      <h1>영화 개요</h1>
+      <h3>전설적인 킬러, 존 윅이 사랑하는 개와 차를 잃고 복수를 시작한다.</h3>
+      <ul>
+          <li><b>감독:</b> 채드 스타헬스키</li>
+          <li><b>장르:</b> 액션, 스릴러</li>
+          <li><b>개봉:</b> 2014년</li>
+      </ul>
+    </section>
+    <div class="box-office">
+      <h2>영화 소개</h2>
+      <p>사랑하는 아내를 병으로 떠나보낸 뒤, 평범한 삶을 살며 은퇴를 선언했던 업계 최고의 전설적 킬러 '존 윅'. 어느 날, 아내가 마지막으로 남긴 강아지 '데이지'와 아끼던 클래식 머스탱 차량이 한 무리의 괴한들에게 습격당합니다. 범인이 과거 자신이 몸담았던 러시아 마피아 보스의 철부지 아들이라는 사실을 알게 된 존 윅은 봉인했던 총을 다시 꺼내 들고, 뉴욕 뒷골목을 피로 물들이는 무자비한 복수를 시작합니다.</p>
+    </div>
+    <div class="main_cont">
+      <h1 class="con">등장인물</h1>
+    </div>
+
+    <div class="card-container"></div>
+
+    <div class="box-office">
+      <h2>흥행</h2>
+      <p>한국에서는 극장에 걸린 지 얼마 되지 않아 간판을 내렸다. 전국 관객 집계는 11만 6천 명. 생각보다 부진했다. 정확히는 너무 뒤늦은 개봉으로 인해 국내 개봉 전에 이미 미디어가 발매되었고, 극장 상영 수일째에 고화질 불법 파일이 토렌트와 웹하드 사이트에 퍼지면서 급속도로 관객이 줄어버린 희귀 사례이다.
+      </p>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const movieNum = 1;
+        const cardContainer = document.querySelector(".card-container");
+        if (!cardContainer) return;
+
+        try {
+          const res = await fetch("data/characters.json");
+          if (!res.ok) throw new Error("data/characters.json 파일을 불러오지 못했습니다.");
+          const allCharacters = await res.json();
+          const movieChars = allCharacters.filter(
+            (c) => Array.isArray(c.appearances) && c.appearances.includes(movieNum)
+          );
+
+          const factions = ["ALL", ...new Set(movieChars.map((c) => c.faction).filter(Boolean))];
+const filterBar = document.createElement("div");
+filterBar.className = "character-filter-bar";
+filterBar.style.cssText =
+  "display:flex; flex-direction:column; align-items:center; gap:12px; margin:20px auto 28px; max-width:1040px; padding:0 16px;";
+filterBar.innerHTML = `
+  <input
+    type="text"
+    id="char-search"
+    placeholder="인물명, 영문명, 배우 검색..."
+    style="width:100%; max-width:340px; padding:10px 16px; border-radius:8px; border:1px solid #444; background:#1e1e1e; color:#cbe4de; font-size:0.95rem; outline:none;"
+  />
+  <div id="faction-buttons" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
+    ${factions
+      .map(
+        (f) => `
+        <button
+          type="button"
+          data-faction="${f}"
+          class="faction-btn"
+          style="padding:8px 14px; border-radius:6px; border:1px solid #d4af37; background:${
+            f === "ALL" ? "#d4af37" : "transparent"
+          }; color:${f === "ALL" ? "#121212" : "#cbe4de"}; cursor:pointer; font-weight:bold; font-size:0.85rem; white-space:nowrap;"
+        >
+          ${f === "ALL" ? "전체 소속" : f}
+        </button>
+      `
+      )
+      .join("")}
+  </div>
+`;
+          cardContainer.parentNode.insertBefore(filterBar, cardContainer);
+
+          let currentFaction = "ALL";
+          let currentQuery = "";
+
+          const getCardImage = (char) =>
+            (char.cardImgByMovie && char.cardImgByMovie[String(movieNum)]) || char.cardImg;
+
+          function renderCards() {
+            const q = currentQuery.trim().toLowerCase();
+            const filtered = movieChars.filter((c) => {
+              const matchFaction = currentFaction === "ALL" || c.faction === currentFaction;
+              const matchQuery =
+                !q ||
+                (c.name && c.name.toLowerCase().includes(q)) ||
+                (c.enName && c.enName.toLowerCase().includes(q)) ||
+                (c.actor && c.actor.toLowerCase().includes(q)) ||
+                (c.faction && c.faction.toLowerCase().includes(q));
+              return matchFaction && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+              cardContainer.innerHTML = `<p style="color:#888; padding:24px;">조건에 맞는 등장인물이 없습니다.</p>`;
+              return;
+            }
+
+            cardContainer.innerHTML = filtered
+              .map(
+                (c) => `
+                <div class="card">
+                  <a href="character.html?id=${encodeURIComponent(c.id)}&from=${movieNum}">
+                    <img src="${getCardImage(c)}" alt="${c.name}" />
+                  </a>
+                  <div class="container">
+                    <h2><b>${c.name}</b></h2>
+                    <p>${c.actor || ""}</p>
+                    <span style="display:inline-block; margin-top:6px; font-size:12px; color:#d4af37;">${c.faction || ""}</span>
+                  </div>
+                </div>
+              `
+              )
+              .join("");
+          }
+
+          filterBar.querySelector("#char-search").addEventListener("input", (e) => {
+            currentQuery = e.target.value;
+            renderCards();
+          });
+
+          filterBar.querySelectorAll(".faction-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              currentFaction = btn.dataset.faction;
+              filterBar.querySelectorAll(".faction-btn").forEach((b) => {
+                const active = b.dataset.faction === currentFaction;
+                b.style.background = active ? "#d4af37" : "transparent";
+                b.style.color = active ? "#121212" : "#cbe4de";
+              });
+              renderCards();
+            });
+          });
+
+          renderCards();
+        } catch (err) {
+          console.error(err);
+          cardContainer.innerHTML = `<p style="color:#ff6b6b; padding:20px;">${err.message}</p>`;
+        }
+      });
+    </script>
+</body>
+</html>

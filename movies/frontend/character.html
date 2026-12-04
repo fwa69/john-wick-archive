@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Archive | John Wick</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="Britz"><a id="back-link" href="index.html">John Wick Archive</a></h1>
+  </header>
+
+  <main id="character-detail-root">
+    <section class="profile-card">
+      <p class="loading-text">인물 기록을 불러오는 중...</p>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const fromMovie = params.get("from");
+      const root = document.getElementById("character-detail-root");
+      const backLink = document.getElementById("back-link");
+
+      if (!root) return;
+
+      if (!id) {
+        root.innerHTML = `<section class="profile-card"><p class="loading-text">선택된 인물이 없습니다.</p></section>`;
+        return;
+      }
+
+      try {
+        const res = await fetch("data/characters.json");
+        if (!res.ok) throw new Error("data/characters.json 파일을 불러오지 못했습니다.");
+
+        const characters = await res.json();
+        const char = characters.find((c) => c.id === id);
+
+        if (!char) {
+          root.innerHTML = `<section class="profile-card"><p class="loading-text">등록되지 않은 인물 기록입니다.</p></section>`;
+          return;
+        }
+
+        const displayTitle = char.enName || char.name;
+        document.title = `${displayTitle} | John Wick Archive`;
+
+        const returnMovie = fromMovie || (char.appearances && char.appearances[0]) || 1;
+        if (backLink) {
+          backLink.href = `johnwick${returnMovie}.html`;
+          backLink.textContent = `${displayTitle} (← Chapter ${returnMovie})`;
+        }
+
+        const metaRows = [
+          ["gender", "성별"],
+          ["nationality", "국적"],
+          ["occupation", "직업"],
+          ["affiliation", "소속"],
+          ["relations", "관계"],
+          ["status", "상태"],
+          ["tattoo", "알려진 문신"],
+        ];
+
+        const metaItemsHtml = metaRows
+          .filter(([key]) => char.meta && char.meta[key])
+          .map(
+            ([key, label]) => `
+            <div class="spec-item">
+              <span class="spec-label">${label}</span>
+              <span class="spec-value">${char.meta[key]}</span>
+            </div>
+          `
+          )
+          .join("");
+
+        const aliasHtml =
+          char.meta && char.meta.alias
+            ? `<p class="char-alias">${char.meta.alias}</p>`
+            : "";
+
+        const quoteHtml =
+          char.quoteEn || char.quoteKo
+            ? `
+            <blockquote class="char-quote">
+              ${char.quoteEn ? `<p class="quote-en">"${char.quoteEn}"</p>` : ""}
+              ${char.quoteKo ? `<p class="quote-ko">“${char.quoteKo}”</p>` : ""}
+            </blockquote>
+          `
+            : "";
+
+        const heroImg = (char.images && char.images[0]) || char.cardImg || "";
+
+        root.innerHTML = `
+          <section class="profile-hero">
+            <div class="hero-img-wrap">
+              <img src="${heroImg}" alt="${displayTitle}" />
+            </div>
+            <div class="hero-info">
+              <div class="hero-badges">
+                ${char.faction ? `<span class="badge badge-gold">${char.faction}</span>` : ""}
+                ${
+                  Array.isArray(char.appearances)
+                    ? char.appearances.map((m) => `<span class="badge">JW ${m}</span>`).join("")
+                    : ""
+                }
+              </div>
+              <h1 class="char-name-en">${displayTitle}</h1>
+              <p class="char-name-kr">${char.name}${char.actor ? ` · ${char.actor}` : ""}</p>
+              ${aliasHtml}
+              ${quoteHtml}
+            </div>
+          </section>
+
+          <section class="profile-card">
+            <h2 class="section-heading">인물 소개</h2>
+            <p class="char-bio">${char.bio || "등록된 소개가 없습니다."}</p>
+
+            ${
+              metaItemsHtml
+                ? `
+                <h2 class="section-heading section-heading--spaced">프로필 상세</h2>
+                <div class="spec-grid">
+                  ${metaItemsHtml}
+                </div>
+              `
+                : ""
+            }
+          </section>
+        `;
+      } catch (err) {
+        console.error(err);
+        root.innerHTML = `<section class="profile-card"><p class="loading-text">${err.message}</p></section>`;
+      }
+    });
+  </script>
+</body>
+</html>

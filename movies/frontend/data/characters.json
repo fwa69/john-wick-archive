@@ -1,0 +1,939 @@
+[
+  {
+    "id": "john-wick",
+    "name": "존 윅",
+    "enName": "John Wick",
+    "actor": "키아누 리브스",
+    "appearances": [1, 2, 3, 4, 5],
+    "faction": "루스카 로마 / 타라소프 조직(구)",
+    "quoteEn": "Tell Them All. Whoever Comes, Whoever It Is, I'll Kill Them. I'll Kill Them All.",
+    "quoteKo": "전부에게 전해. 누가 오든, 누구든 간에… 내가 다 죽일 거라고. 전부 죽일 거야.",
+    "cardImg": "Card1/johnwick.jpg",
+    "cardImgByMovie": {
+      "1": "Card1/johnwick.jpg",
+      "2": "Card2/johnwick 2.jpg",
+      "3": "Card3/johnwick3.jpg",
+      "4": "Card4/johnwick4.jpg"
+    },
+    "images": [
+      "JohnWick/Johnwick/johnwick.jpg",
+      "JohnWick/Johnwick/johnwick 2.jpg",
+      "JohnWick/Johnwick/johnwick4.jpg",
+      "JohnWick/Johnwick/john-wick-tattoo.jpg"
+    ],
+    "meta": {
+      "alias": "바바 야가 (부기맨)",
+      "gender": "남자",
+      "nationality": "미국 (벨라루스 출신)",
+      "occupation": "전문 암살자",
+      "affiliation": "루스카 로마, 타라소프 조직(구)",
+      "relations": "헬렌 윅(아내), 윈스턴 스콧(친구), 카론(친구), 마커스(멘토)",
+      "status": "알려지지 않음",
+      "tattoo": "Fortis Fortuna Adiuvat (행운은 대담한 자에게 찾아온다 — 등 상단에 기도하는 손·십자가와 함께 새겨진 라틴어 문신 및 루스카 로마 낙인)"
+    },
+    "bio": "뒷세계에서 공포의 대상인 '바바 야가(부기맨)'로 불렸던 전설적인 암살자. 사랑하는 아내 헬렌을 만나 피의 세계에서 은퇴했으나, 아내가 마지막으로 남긴 반려견과 애마를 빼앗긴 사건으로 봉인했던 총을 다시 꺼내 든다. 이후 최고회의와 전 세계 킬러들의 표적이 된 절체절명의 위기 속에서도, 끝없는 피의 굴레를 끊고 진정한 자유를 되찾기 위해 목숨을 건 사투를 벌인다."
+  },
+  {
+    "id": "winston",
+    "name": "윈스턴",
+    "enName": "Winston",
+    "actor": "이언 맥셰인",
+    "appearances": [1, 2, 3, 4, 5],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "Rules. Without them, we'd live with the animals.",
+    "quoteKo": "규칙. 그게 없었다면, 우리는 짐승처럼 살았을 거야.",
+    "cardImg": "Card1/Winston.jpg",
+    "images": [
+      "JohnWick/winston/Winston3.jpg",
+      "JohnWick/winston/winston2.jpg",
+      "JohnWick/winston/winston.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "영국 / 미국",
+      "occupation": "뉴욕 콘티넨탈 호텔 지배인",
+      "affiliation": "콘티넨탈 호텔 / 최고회의 산하",
+      "relations": "존 윅(절친한 친구), 카론(오른팔이자 친구)",
+      "status": "살아있음",
+      "tattoo": "왼손목의 원형 문신 (최고회의 및 암살자 세계의 서약·소속을 상징)"
+    },
+    "bio": "암살자들의 중립 지대이자 성역인 뉴욕 콘티넨탈 호텔의 소유주이자 지배인. 구역 내 살인과 비즈니스를 금지하는 절대 규칙을 엄격히 수호하며, 규칙 위반자에게는 자비 없는 처벌을 내린다. 존 윅의 오랜 친구이자 든든한 조력자이지만, 동시에 최고회의의 질서와 자신의 권력을 지키기 위해 냉철한 정치적 계산을 내리는 노련한 전략가이기도 하다."
+  },
+  {
+    "id": "charon",
+    "name": "카론",
+    "enName": "Charon",
+    "actor": "랜스 레딕",
+    "appearances": [1, 2, 3, 4, 5],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "And as always, it is a pleasure having you with us again, Mr. Wick.",
+    "quoteKo": "그리고 언제나 그렇듯, 다시 찾아주셔서 영광입니다, 윅 선생님.",
+    "cardImg": "Card1/Charon.jpg",
+    "images": [
+      "JohnWick/Charon/Charon3.jpg",
+      "JohnWick/Charon/Charon2.jpg",
+      "JohnWick/Charon/Charon.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "나이지리아",
+      "occupation": "뉴욕 콘티넨탈 호텔 컨시어지",
+      "affiliation": "콘티넨탈 호텔",
+      "relations": "윈스턴(지배인 / 절친한 친구), 존 윅(친구)",
+      "status": "죽음",
+      "tattoo":"없음"
+    },
+    "bio": "뉴욕 콘티넨탈 호텔의 수석 컨시어지이자 지배인 윈스턴의 충직한 오른팔. 언제나 흐트러짐 없는 품격과 정중한 태도로 투숙객을 맞이하며, 존 윅의 반려견을 돌봐주는 등 물심양면으로 편의를 제공한다. 호텔의 얼굴이자 수호자로서 위기의 순간에는 직접 총을 들고 맞설 만큼 뛰어난 전투력까지 겸비했으나, 최고회의의 본보기로 비극적인 최후를 맞이한다."
+  },
+  {
+    "id": "perkins",
+    "name": "퍼킨스",
+    "enName": "Perkins",
+    "actor": "에이드리언 펄리키",
+    "appearances": [1],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "In for a penny, in for a pound.",
+    "quoteKo": "한 번 시작한 이상 끝을 봐야지.",
+    "cardImg": "Card1/Perkins.jpg",
+    "images": [
+      "JohnWick/Perkins/Perkins.jpg",
+      "JohnWick/Perkins/Perkins2.jpg",
+      "JohnWick/Perkins/Perkins3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "미국",
+      "occupation": "전문 암살자",
+      "affiliation": "콘티넨탈 호텔 (파문 후 처형)",
+      "relations": "비고 타라소프(고용주), 존 윅(표적), 해리(살해 대상)",
+      "status": "죽음",
+      "tattoo":"없음"
+    },
+    "bio": "거액의 현상금을 노리고 존 윅의 목숨을 노린 냉혹한 여성 청부 살인자. 러시아 마피아 보스 비고 타라소프가 제시한 200만 달러라는 막대한 보상에 눈이 멀어, '콘티넨탈 호텔 내부에서는 절대 살인을 금한다'는 암살자 세계의 절대 규칙마저 어기며 존 윅을 기습한다. 그러나 이 과정에서 감시자 해리를 살해하고 도주했다가, 규칙 위반의 본보기로 지배인 윈스턴이 내린 즉결 처형 명령에 따라 동료 킬러들의 총탄을 맞고 비참한 최후를 맞이한다."
+  },
+  {
+    "id": "iosef-tarasov",
+    "name": "이오세프 타라소프",
+    "enName": "Iosef Tarasov",
+    "actor": "알피 앨런",
+    "appearances": [1],
+    "faction": "타라소프 조직",
+    "quoteEn": "Everything's got a price, bitch.",
+    "quoteKo": "모든 것에는 대가가 따르지.",
+    "cardImg": "Card1/Iosef_Trarasov.jpg",
+    "images": [
+      "JohnWick/IOSEF TARASOV/Iosef_Tarasov.jpg",
+      "JohnWick/IOSEF TARASOV/iosef tarasov2.jpg",
+      "JohnWick/IOSEF TARASOV/iosef tarasov1.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "러시아",
+      "occupation": "갱스터",
+      "affiliation": "타라소프 조직",
+      "relations": "비고 타라소프(아버지), 아브람 타라소프(삼촌)",
+      "status": "죽음",
+      "tattoo": "양팔과 등·가슴 전체에 새겨진 러시아어 문구 및 러시아 마피아 상징 문신"
+    },
+    "bio": "뉴욕 러시아 마피아 '타라소프 조직'의 보스 비고 타라소프의 외아들이자 오만방자한 철부지 갱스터. 주유소에서 우연히 마주친 존 윅의 클래식 머스탱 차량을 탐내 그의 집에 무단 침입해 폭행하고 차를 훔쳤으며, 죽은 아내가 마지막으로 남긴 반려견 데이지까지 잔혹하게 살해하는 만행을 저지른다. 자신이 건드린 인물이 뒷세계의 전설 '바바 야가'라는 사실을 뒤늦게 깨닫고 경호원들 뒤에 숨어 도망치지만, 끝까지 추격해 온 존 윅의 차가운 총탄 앞에 변명조차 못 한 채 최후를 맞이한다."
+  },
+  {
+    "id": "aurelio",
+    "name": "아우렐리오",
+    "enName": "Aurelio",
+    "actor": "존 레귀자모",
+    "appearances": [1],
+    "faction": "타라소프 조직",
+    "quoteEn": "You don’t own me punk. I work with your father.",
+    "quoteKo": "넌 나를 소유하지 못해, 이 찌질이. 난 네 아버지와 함께 일하는 사람이야.",
+    "cardImg": "Card1/Aurelio.jpg",
+    "images": [
+      "JohnWick/Aurelio/Aurelio.jpg",
+      "JohnWick/Aurelio/Aurelio2.jpg",
+      "JohnWick/Aurelio/Aurelio3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "정비공 / 불법 차량 처리장 운영자",
+      "affiliation": "타라소프 조직 / 콘티넨탈 협력자",
+      "relations": "존 윅(친구), 비고 타라소프(고용주)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "뉴욕 뒷골목에서 도난 차량의 신분을 세탁하고 해체하는 불법 정비소를 운영하는 베테랑 정비공. 콘티넨탈 호텔의 서비스 제공자이자 존 윅의 오랜 지인으로, 비고 타라소프의 아들 이오세프가 훔쳐 온 클래식 머스탱이 존 윅의 차임을 한눈에 알아보고 거래를 단호히 거절한다. 보스의 아들이라는 위세로 협박하는 이오세프를 주먹으로 응징할 만큼 강단과 의리를 지녔으며, 2편에서도 파손된 존 윅의 애마를 수리해 주며 변함없는 우정을 보여주는 든든한 조력자다."
+  },
+  {
+    "id": "marcus",
+    "name": "마커스",
+    "enName": "Marcus",
+    "actor": "윌렘 대포",
+    "appearances": [1],
+    "faction": "독립 / 암살자",
+    "quoteEn": "You made a new life, you'll find a way back to it. It's time to go home.",
+    "quoteKo": "넌 새로운 삶을 만들었고, 결국 그곳으로 돌아갈 방법을 찾게 될 거야. 이제 집으로 돌아갈 시간이야.",
+    "cardImg": "Card1/Marcus.jpg",
+    "images": [
+      "JohnWick/Marcus/Marcus.jpg",
+      "JohnWick/Marcus/MARCUS2.jpg",
+      "JohnWick/Marcus/Marcus3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "전문 암살자 (저격수)",
+      "affiliation": "미소속 (전 타라소프 협력자)",
+      "relations": "존 윅(절친한 친구이자 멘토)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "탁월한 사격 실력을 갖춘 베테랑 저격수이자 전설적인 킬러 존 윅의 오랜 친구이자 멘토. 비고 타라소프로부터 거액의 보상을 조건으로 존 윅을 암살하라는 의뢰를 수락하는 척하지만, 실제로는 멀리서 저격총으로 퍼킨스의 기습을 경고하고 적들을 처단하며 존 윅의 목숨을 여러 차례 구해준다. 그러나 뒤에서 존을 돕고 있었다는 사실이 비고에게 발각되면서 본거지로 끌려가 가혹한 고문을 당하고, 끝까지 친구를 배신하지 않은 채 당당하고 장렬한 죽음을 맞이한다."
+  },
+  {
+    "id": "viggo-tarasov",
+    "name": "비고 타라소프",
+    "enName": "Viggo Tarasov",
+    "actor": "미카엘 니크비스트",
+    "appearances": [1],
+    "faction": "타라소프 조직",
+    "quoteEn": "John is a man of focus, commitment, sheer will... something you know very little about.",
+    "quoteKo": "존은 집중력, 헌신, 순전한 의지의 사나이야… 너처럼 그런 걸 전혀 모르는 놈과는 다르지.",
+    "cardImg": "Card1/Viggo.jpg",
+    "images": [
+      "JohnWick/Viggo/Viggo.jpg",
+      "JohnWick/Viggo/ViggoTarasov2.jpg",
+      "JohnWick/Viggo/Viggo Tarasov3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "러시아",
+      "occupation": "범죄 조직 보스",
+      "affiliation": "타라소프 조직",
+      "relations": "이오세프 타라소프(아들), 아브람 타라소프(동생), 존 윅(전 부하)",
+      "status": "죽음",
+      "tattoo": "오른쪽 손목에 거미 문신(범죄 경력과 잔혹함 상징), 왼손에 불새 문신(조직 내 권위 상징), 가슴에 러시아어 문구"
+    },
+    "bio": "뉴욕을 기반으로 활동하는 러시아 마피아 '타라소프 조직'의 냉혹한 보스이자 이오세프의 아버지. 과거 존 윅이 불가능에 가까운 임무를 완수해 준 덕분에 조직을 거대 세력으로 키울 수 있었기에, 누구보다 존 윅의 잔혹함과 두려움을 잘 알고 있다. 철부지 아들이 저지른 만행을 수습하기 위해 존에게 화해를 청하려다 거절당하자, 거액의 현상금을 걸고 조직의 모든 자원을 동원해 총력전을 펼치지만, 결국 조직과 아들을 모두 잃고 부두에서 존 윅과 벌인 처절한 일대일 육탄전 끝에 패배하여 최후를 맞는다."
+  },
+  {
+    "id": "abram-tarasov",
+    "name": "아브람 타라소프",
+    "enName": "Abram Tarasov",
+    "actor": "피터 스토메어",
+    "appearances": [2],
+    "faction": "타라소프 조직",
+    "quoteEn": "Can a man like you know peace?",
+    "quoteKo": "자네 같은 사람이 평화를 알 수는 있을까?",
+    "cardImg": "Card2/Abram Tarasov.jpg",
+    "images": [
+      "JohnWick/Abram Tarasov/Abram Tarasov3.jpg",
+      "JohnWick/Abram Tarasov/Abram Tarasov.jpg",
+      "JohnWick/Abram Tarasov/Abram-tarasov-02.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "러시아",
+      "occupation": "범죄 조직 보스",
+      "affiliation": "타라소프 조직",
+      "relations": "비고 타라소프(형), 이오세프 타라소프(조카)",
+      "status": "살아있음",
+      "tattoo": "목에 낫과 망치 문신(러시아 마피아 출신 상징), 오른손에 해골·왕관·장미 문신(조직 보스의 권위 상징)"
+    },
+    "bio": "비고 타라소프의 동생이자 이오세프의 삼촌으로, 형과 조카가 사망한 뒤 남은 '타라소프 조직'을 이끌게 된 보스. 조직 소유의 도난 차량 처리장을 운영하며 존 윅이 아끼던 클래식 머스탱을 보관하고 있었으나, 차를 되찾기 위해 본거지를 단신으로 습격한 존 윅에 의해 조직이 순식간에 궤멸하는 사태를 맞는다. 존 윅의 잔혹한 일화들을 떠올리며 극심한 공포에 휩싸이지만, 다행히 더 이상 복수하지 않고 평화를 약속하는 조건으로 목숨을 부지하며 살아남는다."
+  },
+  {
+    "id": "ares",
+    "name": "아레스",
+    "enName": "Ares",
+    "actor": "루비 로즈",
+    "appearances": [2],
+    "faction": "카모라",
+    "quoteEn": "Loose ends? Just one...",
+    "quoteKo": "정리 안 된 일이 있어? 딱 하나…",
+    "cardImg": "Card2/Ares.jpg",
+    "images": [
+      "JohnWick/Ares/Ares.jpg",
+      "JohnWick/Ares/Ares_2.jpg",
+      "JohnWick/Ares/Ares3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "이탈리아",
+      "occupation": "전문 암살자, 수석 경호원",
+      "affiliation": "카모라",
+      "relations": "산티노 디안토니오(고용주), 존 윅(적대)",
+      "status": "죽음",
+      "tattoo": "양손 손가락 관절에 \"JUST LOVE\" 레터링(킬러의 삶과 대비되는 역설적 상징), 왼손등에 왕관 및 기호 문신"
+    },
+    "bio": "이탈리아 범죄 조직 카모라의 수장 산티노 디안토니오를 그림자처럼 보좌하는 청각장애인 여성 킬러이자 경호대장. 말을 하지 않는 대신 수화로 의사를 전달하며, 날렵한 단검술과 뛰어난 사격 실력을 바탕으로 산티노의 모든 은밀한 뒤처리를 담당한다. 산티노의 배신으로 전 세계 킬러들의 표적이 된 존 윅을 제거하기 위해 부하들을 이끌고 미술관을 습격하지만, 치열한 일대일 근접 단검 격투 끝에 존 윅의 칼날에 찔려 최후를 맞는다."
+  },
+  {
+    "id": "earl",
+    "name": "얼",
+    "enName": "Earl",
+    "actor": "토바이어스 시걸",
+    "appearances": [2],
+    "faction": "바워리 (수프 키친)",
+    "quoteEn": "Tick-tock, Mr. Wick.",
+    "quoteKo": "째깍째깍, 윅 씨.",
+    "cardImg": "Card2/Earl.jpg",
+    "images": [
+      "JohnWick/Earl/Earl3.jpg",
+      "JohnWick/Earl/Earl.jpg",
+      "JohnWick/Earl/Earl2.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "첩보원, 암살자",
+      "affiliation": "바워리 (수프 키친)",
+      "relations": "바워리 킹(수장), 존 윅(조력 대상)",
+      "status": "알려지지 않음",
+      "tattoo": "없음"
+    },
+    "bio": "뉴욕의 지하 정보 조직 '바워리(The Bowery)'의 수장 바워리 킹 아래에서 활동하는 정예 첩보원이자 암살자. 평소에는 뉴욕 거리의 평범한 노숙자나 횡설수설하는 정신 이상자 행세를 하며 타인의 경계심을 허물지만, 위기의 순간에는 숨겨둔 소음 권총으로 추격자들을 단숨에 제압하는 냉철한 실력자다. 중상을 입고 쫓기던 존 윅을 구출해 바워리 킹에게 연결해 주었으며, 3편 초반 파문 카운트다운 직전의 존에게 날카로운 경고를 남기며 뒷세계 감시망의 존재감을 드러낸다."
+  },
+  {
+    "id": "julius",
+    "name": "줄리어스",
+    "enName": "Julius",
+    "actor": "프랑코 네로",
+    "appearances": [2],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "Are you here for the Pope?",
+    "quoteKo": "교황님 때문에 오신 건가요?",
+    "cardImg": "Card2/julius.jpg",
+    "images": [
+      "JohnWick/Julius/julius.jpg",
+      "JohnWick/Julius/Julius2.jpg",
+      "JohnWick/Julius/Julius3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "이탈리아",
+      "occupation": "로마 콘티넨탈 호텔 지배인",
+      "affiliation": "로마 콘티넨탈 호텔",
+      "relations": "윈스턴 스콧(동료 지배인), 존 윅(투숙객)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "이탈리아 로마 콘티넨탈 호텔의 지배인으로, 뉴욕의 윈스턴과 마찬가지로 오랜 연륜과 기품을 지닌 노신사. 표식의 의무를 이행하기 위해 로마를 찾은 존 윅을 반갑게 맞이하며, 혹시 교황을 암살하러 온 것인지 농담 섞인 질문을 던질 만큼 여유롭고 노련한 면모를 보인다. 호텔 내부에서의 모든 폭력과 비즈니스를 금지하는 절대 규칙을 엄격히 수호하며, 존 윅이 로마에서 임무를 준비하는 동안 중립 성역의 안전한 안식처를 제공하는 인물이다."
+  },
+  {
+    "id": "santino",
+    "name": "산티노 디안토니오",
+    "enName": "Santino D'Antonio",
+    "actor": "리카르도 스카마르초",
+    "appearances": [2],
+    "faction": "카모라 / 하이 테이블",
+    "quoteEn": "Listen to me. What is this? Hmm? Do you remember? This is your blood. You came to me. I helped you. If you don't do this, you know the consequences.",
+    "quoteKo": "잘 들어. 이게 뭔지 알아? 응? 기억나? 이건 네 피야. 네가 나한테 왔었지. 내가 도와줬어. 하지만 이걸 하지 않으면 어떤 일이 일어날지, 너도 알잖아.",
+    "cardImg": "Card2/Santino D'Antonio.jpg",
+    "images": [
+      "JohnWick/Santino/Santino D'Antonio.jpg",
+      "JohnWick/Santino/Santino2.jpg",
+      "JohnWick/Santino/Santino3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "이탈리아",
+      "occupation": "카모라 수장, 하이 테이블 일원",
+      "affiliation": "카모라, 하이 테이블",
+      "relations": "지아나 디안토니오(누나), 아레스(경호원)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "이탈리아 범죄 조직 카모라의 간부이자 최고회의의 자리를 탐낸 교활한 야심가. 과거 존 윅이 은퇴를 위해 '불가능한 임무'를 완수할 당시 결정적인 도움을 준 대가로 피의 맹세인 '표식(Marker)'을 받아냈다. 아버지가 남긴 최고회의(하이 테이블)의 의석을 가로채기 위해 표식을 내밀어 존 윅에게 친누나 지아나의 암살을 강요하고, 임무가 끝나자 입을 막기 위해 존에게 700만 달러의 현상금을 걸었다가 결국 뉴욕 콘티넨탈 성역 안에서 존의 총탄을 맞고 비참하게 사망한다."
+  },
+  {
+    "id": "sommelier",
+    "name": "소믈리에",
+    "enName": "Sommelier",
+    "actor": "피터 세라피노윅",
+    "appearances": [2],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "I know your past fondness for the German varietals, but I can wholeheartedly endorse the new breed of Austrians: Glock 34 and 26.",
+    "quoteKo": "과거 독일제 품종을 선호하셨던 건 알지만, 새로운 오스트리아산 품종인 글록 34와 26을 진심으로 추천해 드립니다.",
+    "cardImg": "Card2/Sommelier.jpg",
+    "images": [
+      "JohnWick/Sommelier/Sommelier.jpg",
+      "JohnWick/Sommelier/sommelier3.jpg",
+      "JohnWick/Sommelier/sommelier2.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "영국",
+      "occupation": "로마 콘티넨탈 무기 전문가",
+      "affiliation": "로마 콘티넨탈 호텔",
+      "relations": "존 윅(고객)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "로마 콘티넨탈 호텔 지하에서 킬러들에게 맞춤형 총기와 탄약을 추천하고 제공하는 무기 전문가. 최고급 레스토랑의 와인 소믈리에처럼 깍듯한 매너와 정장 차림을 갖추고 있으며, 의뢰인의 작전 성격에 맞춰 장거리용 소총과 근접전용 산탄총, 권총을 각각 '아페리티프', '메인 코스', '디저트'에 빗대어 우아하게 소개한다. 모든 살상 무기를 예술품 다루듯 정중하게 취급하며, 존 윅이 로마에서 지아나 암살 작전을 완벽하게 수행할 수 있도록 최상의 무장을 세팅해 주는 조력자다."
+  },
+  {
+    "id": "gianna-dantonio",
+    "name": "지아나 디안토니오",
+    "enName": "Gianna D'Antonio",
+    "actor": "클라우디아 제리니",
+    "appearances": [2],
+    "faction": "카모라 / 하이 테이블",
+    "quoteEn": "I've lived my life my way, and I'll die my way.",
+    "quoteKo": "나는 내 방식대로 살아왔고, 내 방식대로 죽을 거야.",
+    "cardImg": "Card2/Gianna D'Antonio.jpg",
+    "images": [
+      "JohnWick/Gianna D'Antonio/Gianna D'Antonio.jpg",
+      "JohnWick/Gianna D'Antonio/gianna2.jpg",
+      "JohnWick/Gianna D'Antonio/Gianna3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "이탈리아",
+      "occupation": "카모라 수장, 하이 테이블 일원",
+      "affiliation": "카모라, 하이 테이블",
+      "relations": "산티노 디안토니오(남동생), 카시안(경호원)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "이탈리아 범죄 조직 '카모라'의 수장이자 최고회의(하이 테이블) 12석 중 한 자리를 물려받은 여걸. 아버지의 뒤를 이어 조직의 정점에 오르지만, 그 자리를 탐낸 남동생 산티노가 피의 맹세(표식)를 이용해 보낸 오랜 지인 존 윅과 로마 대관식 날 밤 마주하게 된다. 동생의 비열한 계략과 피할 수 없는 운명을 직감한 그녀는 타인의 손에 죽느니 스스로 생을 마감하는 길을 택하며, 존 윅과 마지막 인사를 나눈 뒤 욕조에서 손목을 그어 기품 있게 최후를 맞이한다."
+  },
+  {
+    "id": "adjudicator",
+    "name": "심판관",
+    "enName": "Adjudicator",
+    "actor": "아시아 케이트 딜런",
+    "appearances": [3],
+    "faction": "하이 테이블",
+    "quoteEn": "Do not make the mistake of thinking you exist outside the rules, no men do.",
+    "quoteKo": "자신이 규칙 밖에 있다고 착각하지 마. 그 어떤 인간도 예외는 없어.",
+    "cardImg": "Card3/Adjudicator.jpg",
+    "images": [
+      "JohnWick/Adjudicator/Adjudicator.jpg",
+      "JohnWick/Adjudicator/adjudicator2.jpg",
+      "JohnWick/Adjudicator/adjudicator3.jpg"
+    ],
+    "meta": {
+      "gender": "논바이너리 / 여자",
+      "nationality": "미국",
+      "occupation": "하이 테이블 감찰 및 집행관",
+      "affiliation": "하이 테이블",
+      "relations": "제로(고용 암살자), 윈스턴 스콧(징계 대상), 바워리 킹(징계 대상)",
+      "status": "살아있음",
+      "tattoo": "목 왼쪽에 독일어 \"Mitgefühl\" 레터링 (연민·공감을 뜻하며, 냉혹한 감찰관의 성격과 대비되는 역설적 상징)"
+    },
+    "bio": "최고회의(하이 테이블)의 절대 권력을 대리하여 규칙 위반자들을 감찰하고 징벌을 집행하는 냉혈한 감찰관. 존 윅의 도주를 도운 뉴욕 콘티넨탈 지배인 윈스턴과 바워리 킹, 루스카 로마의 디렉터를 차례로 찾아가 가혹한 대가를 치르게 하며 조직의 기강을 바로잡는다. 한 치의 감정도 드러내지 않는 차가운 어조로 오직 규율과 복종만을 강요하며, 킬러 제로와 그의 제자들을 동원해 뉴욕 콘티넨탈을 무력으로 압박하는 《존 윅 3》의 핵심 적대자다."
+  },
+  {
+    "id": "berrada",
+    "name": "베라다",
+    "enName": "Berrada",
+    "actor": "제롬 플린",
+    "appearances": [3],
+    "faction": "하이 테이블 산하",
+    "quoteEn": "You see that coin? The first coin ever minted in this facility. Next to it, the first Marker. Not easy to track down, believe me. Now this coin, of course, it does not represent monetary value. It represents the commerce of relationships. A social contract in which you agree to partake. Order and rules.",
+    "quoteKo": "저 동전 보이시죠? 이 시설에서 처음 주조된 동전입니다. 그 옆에 있는 건 최초의 마커고요. 찾아내는 게 쉽지 않았어요, 정말로. 이 동전은 물론 금전적 가치를 뜻하는 게 아닙니다. 이건 관계의 거래, 즉 사회적 계약을 상징하죠. 당신이 그 안에 참여하겠다고 동의한 규율과 질서 말입니다.",
+    "cardImg": "Card3/Berrada.jpg",
+    "images": [
+      "JohnWick/Berrada/Berrada.jpg",
+      "JohnWick/Berrada/Berrada3.jpg",
+      "JohnWick/Berrada/Berrada2.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "모로코",
+      "occupation": "주화 주조소 관리자, 범죄 조직 수장",
+      "affiliation": "하이 테이블 산하",
+      "relations": "소피아 알 아즈와르(구면), 장로(상관)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "모로코 카사블랑카에서 암살자 세계의 통화인 금화와 피의 맹세(표식)를 주조하는 시설을 관리하는 유력자. 최고회의의 정점에 있는 '장로(The Elder)'를 만나는 방법을 아는 인물로, 파문당한 존 윅과 소피아 알 아즈와르가 찾아오자 장로의 행방을 알려주는 대가로 소피아의 반려견 한 마리를 요구한다. 소피아가 이를 단호히 거절하자 개에게 총을 쏘는 만행을 저질렀다가, 격분한 소피아와 존 윅의 반격으로 부하들을 모두 잃고 양다리에 총상을 입은 채 살아남는다."
+  },
+  {
+    "id": "director",
+    "name": "디렉터",
+    "enName": "The Director",
+    "actor": "안젤리카 휴스턴",
+    "appearances": [3, 5],
+    "faction": "루스카 로마 / 하이 테이블",
+    "quoteEn": "The path to paradise begins in hell.",
+    "quoteKo": "천국으로 가는 길은 지옥에서 시작된다.",
+    "cardImg": "Card3/Director.jpg",
+    "images": [
+      "JohnWick/Director/Director.jpg",
+      "JohnWick/Director/The-director2.jpg",
+      "JohnWick/Director/director3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "미국 (러시아계)",
+      "occupation": "루스카 로마 뉴욕 수장, 극장 감독",
+      "affiliation": "루스카 로마, 하이 테이블",
+      "relations": "존 윅(양아들 / 제자), 이브 마카로(제자)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "뉴욕 타르코프스키 극장을 거점으로 삼는 범죄 조직 '루스카 로마'의 수장이자, 어린 시절 고아가 된 존 윅(자르다니)과 이브 마카로를 거두어 발레와 암살 기술을 가르친 스승. 최고회의의 엄격한 규율과 피의 맹세를 중시하는 냉철한 원칙주의자이지만, 파문당한 존 윅이 마지막 '티켓'을 내밀며 도움을 청하자 양손바닥이 칼에 꿰뚫리는 최고회의의 가혹한 징벌을 감수하면서까지 그의 모로코 탈출을 돕는 깊은 의리를 보여준다."
+  },
+  {
+    "id": "the-elder",
+    "name": "장로",
+    "enName": "The Elder",
+    "actor": "세이드 타그마오우이",
+    "appearances": [3,4],
+    "faction": "하이 테이블",
+    "quoteEn": "Your ring is gone, like the Elder before me. And if you came here thinking you could end this by killing me, then you are mistaken. My death will not change the outcome any more than you can change your nature. None of us can escape who we are, and no one escapes the Table. And the only way John Wick will ever have freedom or peace, now or ever, is in death.",
+    "quoteKo": "네 반지는 사라졌고, 나 이전의 장로처럼 나도 사라질 거야. 그리고 날 죽이면 이 모든 걸 끝낼 수 있을 거라고 생각하고 왔다면, 그건 착각이야. 내 죽음이 결과를 바꾸진 않아. 마치 네 본성을 바꿀 수 없는 것처럼. 우리 누구도 자기 자신에게서 도망칠 수 없어. 그리고 누구도 테이블에서 벗어날 수는 없어. 존 윅이 자유나 평화를 얻을 수 있는 단 한 가지 방법은, 지금이든 나중이든… 죽음뿐이야.",
+    "cardImg": "Card3/Elder.jpg",
+    "images": [
+      "JohnWick/The Elder/Elder.jpg",
+      "JohnWick/The Elder/TheElder2.jpg",
+      "JohnWick/The Elder/The Elder3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "모로코",
+      "occupation": "하이 테이블 최고 권력자",
+      "affiliation": "하이 테이블",
+      "relations": "존 윅(대립)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "최고회의(하이 테이블)의 12석 위에 군림하는 암살자 세계의 최고 권력자이자 사막의 은둔자. 3편에서 파문 철회를 원하던 존 윅에게 약지를 자르고 오랜 친구 윈스턴을 살해하라는 가혹한 충성 맹세를 요구하며 절대 권력을 과시했다. 그러나 4편 초반, 최고회의와의 전면전을 결심하고 사막으로 돌아온 존 윅에 의해 새로운 장로로 교체된 직후 총탄을 맞고 사망하며 절대 권력의 허무한 최후를 보여준다."
+  },
+  {
+    "id": "sofia",
+    "name": "소피아 알 아즈와르",
+    "enName": "Sofia Al-Azwar",
+    "actor": "할리 베리",
+    "appearances": [3],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "Because sometimes, you have to kill what you love.",
+    "quoteKo": "왜냐하면 때로는, 네가 사랑하는 것을 죽여야 할 때가 있기 때문이지.",
+    "cardImg": "Card3/Sofia.jpg",
+    "images": [
+      "JohnWick/Sofia/Sofia.jpg",
+      "JohnWick/Sofia/Sofia2.jpg",
+      "JohnWick/Sofia/Sofia3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "미국 / 모로코",
+      "occupation": "카사블랑카 콘티넨탈 호텔 지배인",
+      "affiliation": "콘티넨탈 호텔",
+      "relations": "존 윅(오랜 지인)",
+      "status": "살아있음",
+      "tattoo": "왼쪽 관자놀이와 왼손등에 아랍어 레터링(\"هذه الحياة التي اخترتها\" — 이것이 내가 선택한 삶이다) 및 기하학 문신"
+    },
+    "bio": "모로코 카사블랑카 콘티넨탈 호텔의 지배인이자 두 마리의 군견 벨지안 말리노이즈와 함께 싸우는 뛰어난 전사. 과거 존 윅이 자신의 딸을 안전한 곳으로 피신시켜 준 은혜 때문에 그에게 피의 맹세인 '표식(Marker)'의 빚을 지고 있었다. 파문당한 존 윅이 표식을 내밀자 마지못해 장로를 만날 수 있는 베라다에게 안내했으며, 베라다가 자신의 반려견을 쏘자 분노하여 존과 함께 일대를 초토화시킨 뒤 사막으로 향하는 길을 열어주고 이별한다."
+  },
+  {
+    "id": "zero",
+    "name": "제로",
+    "enName": "Zero",
+    "actor": "마크 다카스코스",
+    "appearances": [3],
+    "faction": "하이 테이블",
+    "quoteEn": "I gotta tell you, I've been looking forward to meeting you for a long time. I'm a huge fan. John Wick. And so far, you haven't disappointed.",
+    "quoteKo": "솔직히 말할게요, 오래전부터 당신을 만나고 싶었어요. 저는 엄청난 팬이에요, 존 윅. 그리고 지금까지는 실망시키지 않았어요.",
+    "cardImg": "Card3/Zero.jpg",
+    "images": [
+      "JohnWick/Zero/Zero.jpg",
+      "JohnWick/Zero/Zero2.jpg",
+      "JohnWick/Zero/Zero3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "일본",
+      "occupation": "전문 암살자, 닌자 집단 수장",
+      "affiliation": "하이 테이블 (심판관 고용)",
+      "relations": "심판관(고용주), 존 윅(동경 대상이자 적대)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "평소에는 초밥 요리사로 위장해 지내지만, 실제로는 닌자 암살자 조직을 이끄는 최고회의 심판관 직속 최고급 킬러. 전설적인 암살자 존 윅을 깊이 동경하는 열렬한 팬이면서도, 그를 직접 쓰러뜨려 자신이 최고임을 증명하고자 집요하게 추적한다. 뉴욕 콘티넨탈 성역이 해제된 뒤 제자들과 함께 호텔로 들이닥쳐 존 윅과 치열한 검술 대결을 펼치며, 결국 자신의 칼에 찔려 존의 인정을 받은 채 만족스러운 미소를 지으며 숨을 거둔다."
+  },
+  {
+    "id": "ernest",
+    "name": "어니스트",
+    "enName": "Ernest",
+    "actor": "보반 마리야노비치",
+    "appearances": [3],
+    "faction": "독립 / 암살자",
+    "quoteEn": "Consider your origins. You were not made to live as brutes, but to follow virtue and knowledge.",
+    "quoteKo": "너희의 근원을 생각하라. 너희는 짐승처럼 살기 위해 태어난 것이 아니라, 미덕과 지식을 추구하기 위해 태어났다.",
+    "cardImg": "Card3/Ernset.jpg",
+    "images": [
+      "JohnWick/Ernset/Ernset.jpg",
+      "JohnWick/Ernset/Ernset.jpg",
+      "JohnWick/Ernset/Ernset.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "세르비아",
+      "occupation": "전문 암살자",
+      "affiliation": "미소속 (프리랜서)",
+      "relations": "존 윅(표적)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "224cm에 달하는 압도적인 체격과 괴력을 지닌 세르비아 출신의 거구 암살자. 험악한 외모와 달리 단테의 《신곡》을 원문으로 인용할 만큼 지적인 면모를 갖추고 있으며, 파문(Excommunicado) 카운트다운이 끝나기 직전 뉴욕 공립 도서관에 숨어든 존 윅을 기습해 1,400만 달러의 현상금을 차지하려 든다. 압도적인 완력으로 존 윅을 벼랑 끝까지 몰아붙이지만, 두꺼운 양장본 책을 둔기처럼 활용하는 존 윅의 변칙 격투에 밀려 목이 꺾이며 사망한다."
+  },
+  {
+    "id": "akira",
+    "name": "시마즈 아키라",
+    "enName": "Akira Shimazu",
+    "actor": "사와야마 리나",
+    "appearances": [4],
+    "faction": "콘티넨탈 호텔",
+    "quoteEn": "You have no right to be here.",
+    "quoteKo": "너는 여기 있을 자격이 없어.",
+    "cardImg": "Card4/Akira.jpg",
+    "images": [
+      "JohnWick/Akira/Akira.jpg",
+      "JohnWick/Akira/Akira2.jpg",
+      "JohnWick/Akira/Akira3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "일본",
+      "occupation": "오사카 콘티넨탈 호텔 컨시어지, 암살자",
+      "affiliation": "오사카 콘티넨탈 호텔",
+      "relations": "시마즈 코지(아버지), 존 윅(조력 대상), 케인(복수 대상)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "오사카 콘티넨탈 호텔 지배인 시마즈 코지의 딸이자 호텔의 컨시어지. 활과 단검을 자유자재로 다루는 민첩하고 뛰어난 전사로, 존 윅을 숨겨주었다는 이유로 호텔을 침공한 최고회의 정예 부대에 맞서 아버지와 함께 목숨을 걸고 싸운다. 이 과정에서 아버지 코지가 오랜 친구였던 맹인 암살자 케인의 칼날에 찔려 장렬한 최후를 맞이하자, 케인을 향한 깊은 복수심을 품게 되며 극의 쿠키 영상에서도 그를 쫓는 강렬한 여운을 남긴다."
+  },
+  {
+    "id": "caine",
+    "name": "케인",
+    "enName": "Caine",
+    "actor": "견자단",
+    "appearances": [4],
+    "faction": "하이 테이블",
+    "quoteEn": "The dead are gone. Only the living matter. After my daughter was born... I wanted to leave this life. I thought I did.",
+    "quoteKo": "죽은 자는 떠났어. 살아 있는 자만이 중요하지. 내 딸이 태어난 후… 이 삶을 떠나고 싶었어. 떠난 줄 알았지.",
+    "cardImg": "Card4/Caine.jpg",
+    "images": [
+      "JohnWick/Caine/Caine.jpg",
+      "JohnWick/Caine/Caine2.jpg",
+      "JohnWick/Caine/Caine3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "홍콩",
+      "occupation": "전문 암살자",
+      "affiliation": "하이 테이블 (강제 복귀)",
+      "relations": "존 윅(오랜 친구이자 대결 상대), 시마즈 코지(친구), 미아(딸)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "은퇴를 대가로 스스로 두 눈의 시력을 바친 맹인 암살자이자 존 윅, 시마즈 코지의 오랜 절친. 앞을 보지 못함에도 예리한 청각과 감각만으로 상대를 압도하는 초인적인 검술과 사격 실력을 갖추고 있다. 사랑하는 딸 미아의 목숨을 인질로 잡은 그라몽 후작의 협박 때문에 어쩔 수 없이 현역에 복귀해 친구 존 윅과 파리 사크레쾨르 대성당 앞에서 목숨을 건 결투를 벌이지만, 결투 직후 그라몽 후작이 제거되면서 딸과 함께 자유의 몸이 된다."
+  },
+  {
+    "id": "chidi",
+    "name": "치디",
+    "enName": "Chidi",
+    "actor": "마르코 자로",
+    "appearances": [4],
+    "faction": "하이 테이블",
+    "quoteEn": "¡Matenlos a todos!",
+    "quoteKo": "전부 죽여라!",
+    "cardImg": "Card4/Chidi.jpg",
+    "images": [
+      "JohnWick/Chidi/Chidi.jpg",
+      "JohnWick/Chidi/Chidi2.jpg",
+      "JohnWick/Chidi/Chidi3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "칠레",
+      "occupation": "그라몽 후작 수석 경호원, 미르미돈 지휘관",
+      "affiliation": "하이 테이블, 미르미돈",
+      "relations": "그라몽 후작(고용주), 존 윅(적대), 미스터 노바디(적대)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "그라몽 후작의 최측근 수석 경호원이자 최고회의의 정예 타격대 '미르미돈'을 지휘하는 현장 사령관. 압도적인 무술 실력과 집요한 추적 능력을 갖추고 오사카부터 파리까지 존 윅을 벼랑 끝으로 몰아붙인다. 결투 장소인 사크레쾨르 대성당 계단에서 존 윅의 발목을 잡으려 혈투를 벌이지만, 자신이 해치려 했던 미스터 노바디의 개에게 역습을 당한 뒤 노바디의 총탄을 맞고 최후를 맞는다."
+  },
+  {
+    "id": "the-harbinger",
+    "name": "전령",
+    "enName": "The Harbinger",
+    "actor": "클랜시 브라운",
+    "appearances": [4],
+    "faction": "하이 테이블",
+    "quoteEn": "We seek the truth and will endure the consequences.",
+    "quoteKo": "우리는 진실을 추구하며, 그로 인한 결과도 감내할 것이다.",
+    "cardImg": "Card4/Harbinger.jpg",
+    "images": [
+      "JohnWick/The Harbinger/Harbinger.jpg",
+      "JohnWick/The Harbinger/The Harbinger2.jpg",
+      "JohnWick/The Harbinger/The Harbinger3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "하이 테이블 고위 집행관 및 중재자",
+      "affiliation": "하이 테이블",
+      "relations": "그라몽 후작(감독 대상), 윈스턴 스콧(중재 대상), 존 윅(결투 감독)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "최고회의(하이 테이블)의 오랜 전통과 엄격한 법도를 수호하는 고위 집행관이자 중재자. 존 윅을 제거하기 위해 그라몽 후작에게 무소불위의 전권을 부여하는 한편, 후작의 과도한 권한 남용과 오만함을 냉철하게 견제한다. 존 윅이 가문의 일원 자격으로 신청한 일대일 결투를 공식 승인하고, 파리 사크레쾨르 대성당에서 열린 결투의 모든 절차와 규칙을 엄숙하게 주관하며 최고회의의 질서를 대변하는 인물이다."
+  },
+  {
+    "id": "katia",
+    "name": "카티아 조보노비치",
+    "enName": "Katia Jovonovich",
+    "actor": "나탈리아 테나",
+    "appearances": [4],
+    "faction": "루스카 로마 / 하이 테이블",
+    "quoteEn": "The prodigal son returns, But this isn't your home anymore, is it? Jonathan Wick.",
+    "quoteKo": "탕자가 돌아왔지만, 여기는 더 이상 네 집이 아니지, 조나단 윅.",
+    "cardImg": "Card4/Katia.jpg",
+    "images": [
+      "JohnWick/Katia/Katia.jpg",
+      "JohnWick/Katia/Katia2.jpg",
+      "JohnWick/Katia/Katia3.jpg"
+    ],
+    "meta": {
+      "gender": "여자",
+      "nationality": "벨라루스 / 독일",
+      "occupation": "루스카 로마 베를린 지부 수장",
+      "affiliation": "루스카 로마, 하이 테이블",
+      "relations": "표트르(아버지), 존 윅(의남매)",
+      "status": "살아있음",
+      "tattoo": "목에서 쇄골·가슴으로 이어지는 장미와 단검 문신, 루스카 로마 가문의 일원임을 증명하는 불인두 문장 낙인"
+    },
+    "bio": "루스카 로마 독일 베를린 지부의 수장이자 전설적인 킬러 존 윅과 같은 가문 출신의 의남매. 아버지 표트르가 독일 지부 간부 킬라 하르칸에게 살해당한 뒤 복수심을 품고 베를린 조직을 이끌게 되었다. 그라몽 후작에게 결투를 신청하기 위해 찾아온 존 윅에게 킬라를 처단해 오면 추방당했던 가문에 다시 받아주겠다는 조건을 내걸고, 약속대로 존의 팔에 루스카 로마의 문장을 인두로 새겨주며 복권시켜 주는 든든한 조력자다."
+  },
+  {
+    "id": "vincent-de-gramont",
+    "name": "빈센트 드 그라몽 후작",
+    "enName": "Vincent de Gramont",
+    "actor": "빌 스카스가드",
+    "appearances": [4],
+    "faction": "하이 테이블",
+    "quoteEn": "Second chances are the refuge of men who fail.",
+    "quoteKo": "두 번째 기회란 실패한 자들의 피난처일 뿐이다.",
+    "cardImg": "Card4/Marquis.jpg",
+    "images": [
+      "JohnWick/Vincent de Gramonts/Marquis.jpg",
+      "JohnWick/Vincent de Gramonts/Vincent de Gramonts2.jpg",
+      "JohnWick/Vincent de Gramonts/Vincent de Gramonts3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "프랑스",
+      "occupation": "귀족, 하이 테이블 전권 대리인",
+      "affiliation": "하이 테이블, 드 그라몽 가문",
+      "relations": "치디(경호원), 케인(대리 결투사), 존 윅(숙적)",
+      "status": "죽음",
+      "tattoo": "없음"
+    },
+    "bio": "프랑스 귀족 출신의 젊은 권력가이자 존 윅을 제거하기 위해 최고회의로부터 무소불위의 전권을 위임받은 메인 빌런. 화려한 저택과 막대한 재력을 바탕으로 뉴욕 콘티넨탈 호텔을 폭파하고 존 윅의 조력자들을 무자비하게 숙청하며 압박의 수위를 높여간다. 파리 사크레쾨르 대성당에서 열린 일대일 결투에서 맹인 암살자 케인을 대리인으로 내세워 승리를 확신했으나, 마지막 한 발을 아껴둔 존 윅의 기습 총탄에 미간을 맞고 비참한 최후를 맞이한다."
+  },
+  {
+    "id": "mr-nobody",
+    "name": "미스터 노바디",
+    "enName": "Mr. Nobody",
+    "actor": "샤미어 앤더슨",
+    "appearances": [4],
+    "faction": "독립 / 현상금 사냥꾼",
+    "quoteEn": "You hit my puppy.",
+    "quoteKo": "내 강아지를 때렸어.",
+    "cardImg": "Card4/Mr. Nobody.jpg",
+    "images": [
+      "JohnWick/Mr. Nobody/Mr. Nobody.jpg",
+      "JohnWick/Mr. Nobody/Mr. Nobody2.jpg",
+      "JohnWick/Mr. Nobody/Mr. Nobody3.jpg"
+    ],
+    "meta": {
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "현상금 사냥꾼, 추적 전문가",
+      "affiliation": "미소속 (프리랜서)",
+      "relations": "존 윅(추적 대상), 그라몽 후작(거래 상대)",
+      "status": "살아있음",
+      "tattoo": "없음"
+    },
+    "bio": "더 트래커(The Tracker)'라고도 불리는 프리랜서 추적 전문가이자 충직한 군견과 함께 다니는 현상금 사냥꾼. 존 윅의 현상금이 최고치로 치솟을 때까지 기다렸다가 제거해 막대한 돈을 손에 넣으려는 계산적인 인물로, 오사카부터 파리까지 집요하게 존 윅의 뒤를 쫓는다. 그러나 파리 사크레쾨르 대성당 계단 혈투 중 그라몽 후작의 경호원 치디가 자신의 개를 해치려 하자 분노하여 존 윅을 돕는 쪽으로 돌아서며, 모든 결투가 끝난 뒤 반려견과 함께 유유히 자리를 떠난다."
+  },
+  {
+    "id": "eve-macarro",
+    "name": "이브 마카로",
+    "enName": "Eve Macarro",
+    "actor": "아나 데 아르마스",
+    "appearances": [5],
+    "faction": "루스카 로마",
+    "quoteEn": "I'm looking for the people who did this to my family.",
+    "quoteKo": "내 가족에게 이런 짓을 한 사람들을 찾고 있어요.",
+    "cardImg": "Card5/EveMacarro.jpg",
+    "images": [
+      "JohnWick/Eve/EveMacarro.jpg"
+    ],
+    "meta": {
+      "alias": "키키모라 (Kikimora)",
+      "gender": "여자",
+      "nationality": "미국",
+      "occupation": "암살자, 발레리나",
+      "affiliation": "루스카 로마",
+      "relations": "하비에르 마카로(부), 레나(언니), 디렉터(스승), 노기(교관), 윈스턴 스콧(조력), 존 윅(선배 및 대립), 챈슬러 의장(숙적)",
+      "status": "생존 (현상수배)",
+      "tattoo": "Lux In Tenebris (어둠 속의 빛 — 요한복음 1장 5절에서 유래한 라틴어 문구로, 등 상단에 새겨진 루스카 로마 소속 문신)"
+    },
+    "bio": "어린 시절 눈앞에서 아버지 하비에르를 잃은 뒤, 뉴욕 콘티넨탈 지배인 윈스턴의 소개로 암살자 양성 조직 '루스카 로마'에 거두어진 인물. 타르코프스키 극장에서 발레리나로서의 우아함과 냉혹한 암살 기술을 동시에 연마했으며, 불리한 체격 조건을 극복하기 위해 주변 도구와 임기응변을 극대화하는 변칙 전투 스타일 '키키모라'를 완성했다. 정식 킬러가 된 후 아버지를 살해한 암살 교단 '컬트'의 흔적을 발견하자, 조직의 만류와 휴전 협정마저 깨뜨리고 복수의 길에 뛰어든다."
+  },
+  {
+    "id": "chancellor",
+    "name": "챈슬러",
+    "enName": "The Chancellor",
+    "actor": "가브리엘 번",
+    "appearances": [5],
+    "faction": "컬트",
+    "quoteEn": "Some debts are inherited in blood.",
+    "quoteKo": "어떤 빚은 피로 이어진다.",
+    "cardImg": "Card5/thechancellor.jpg",
+    "images": [
+      "JohnWick/Chancellor/thechancellor.jpg"
+    ],
+    "meta": {
+      "alias": "챈슬러 의장",
+      "gender": "남자",
+      "nationality": "불명",
+      "occupation": "암살 교단 수장",
+      "affiliation": "컬트 (The Cult)",
+      "relations": "이브 마카로(적대), 다니엘 파인(아들), 엘라 파인(손녀), 하비에르 마카로(살해 대상), 레나(수하)",
+      "status": "사망",
+      "tattoo": "손목에 새겨진 암살 교단 '컬트'의 상징 문신 (교단의 혈통과 절대 복종 규율을 의미)"
+    },
+    "bio": "유럽의 고립된 마을 할슈타트를 거점으로 삼고 있는 비밀 암살 교단 '컬트(The Cult)'의 냉혹한 수장이자 《발레리나》의 메인 빌런. 최고회의(High Table)의 영향력조차 쉽게 미치지 못하는 폐쇄적인 체제 속에서 엄격한 혈통과 맹목적인 복종을 강요하며 집단을 지배한다. 과거 교단을 이탈하려던 하비에르 마카로를 무자비하게 살해해 어린 이브에게 씻을 수 없는 상처를 남겼으며, 조직을 배신하고 손녀 엘라를 데리고 도주한 친아들 다니엘 파인마저 가차 없이 처단하려 하는 냉혈한이다."
+  },
+  {
+    "id": "daniel-pine",
+    "name": "다니엘 파인",
+    "enName": "Daniel Pine",
+    "actor": "노먼 리더스",
+    "appearances": [5],
+    "faction": "컬트 (이탈)",
+    "quoteEn": "You don't know what you're stepping into.",
+    "quoteKo": "네가 어디에 발을 들이고 있는지 모를 거야.",
+    "cardImg": "Card5/DanielPine.jpg",
+    "images": [
+      "JohnWick/DanielPine/DanielPine.jpg"
+    ],
+    "meta": {
+      "alias": "다니엘 파인",
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "전직 교단 요원 / 암살자",
+      "affiliation": "미소속 (전 컬트)",
+      "relations": "챈슬러 의장(아버지), 엘라 파인(딸), 이브 마카로(조력 및 연대)",
+      "status": "생존",
+      "tattoo": "손목에 새겨진 암살 교단 '컬트'의 상징 문신 (과거 교단 소속임을 드러내는 표식)"
+    },
+    "bio": "비밀 암살 교단 '컬트'의 수장 챈슬러 의장의 아들이지만, 어린 딸 엘라 파인(Ella Pine)을 교단의 잔혹한 규율과 운명으로부터 지켜내기 위해 조직을 등진 이탈자. 챈슬러가 걸어놓은 거액의 현상금을 피해 프라하 콘티넨탈 호텔에 은신해 있던 중, 교단의 단서를 쫓아온 이브 마카로와 마주치게 된다. 처음에는 서로 경계하며 충돌하지만, 교단 암살자들의 습격 속에서 딸을 지키려는 그의 절박한 부성애와 과거 아버지를 잃은 이브의 아픔이 맞닿으며 결정적인 조력 관계를 형성한다."
+  },
+  {
+    "id": "nogi",
+    "name": "노기",
+    "enName": "Nogi",
+    "actor": "샤론 덩컨브루스터",
+    "appearances": [5],
+    "faction": "루스카 로마",
+    "quoteEn": "You want to win? Change the terms. Fight like a girl.",
+    "quoteKo": "이기고 싶나? 판을 바꿔. 여자답게 싸워.",
+    "cardImg": "Card5/Nogi.jpg",
+    "images": [
+      "JohnWick/Nogi/Nogi.jpg"
+    ],
+    "meta": {
+      "alias": "노기",
+      "gender": "여자",
+      "nationality": "불명",
+      "occupation": "암살자 교관",
+      "affiliation": "루스카 로마",
+      "relations": "이브 마카로(제자), 디렉터(상관)",
+      "status": "생존",
+      "tattoo": "없음"
+    },
+    "bio": "뉴욕의 암살자 양성 조직 '루스카 로마'에서 어린 시절 거두어진 이브 마카로를 혹독하게 조련한 실전 전투 교관. 디렉터가 조직의 수장으로서 방향을 제시한다면, 노기는 훈련장에서 직접 몸을 부딪치며 이브에게 살인 기술과 생존 본능을 각인시킨 현장 스승이다. 덩치와 완력에서 앞서는 남성 암살자들과의 정면 승부로는 살아남을 수 없다는 현실을 일깨워 주며, 지형지물과 주변 도구, 변칙적인 기술을 총동원해 싸우는 이브만의 전투 스타일을 완성하는 데 결정적인 역할을 한다."
+  },
+  {
+    "id": "il-seong",
+    "name": "일성",
+    "enName": "Il Seong",
+    "actor": "정두홍",
+    "appearances": [5],
+    "faction": "독립 / 용병",
+    "quoteEn": "Steel answers steel.",
+    "quoteKo": "강철에는 강철로 답한다.",
+    "cardImg": "Card5/IlSeong.jpg",
+    "images": [
+      "JohnWick/IlSeong/IlSeong.jpg"
+    ],
+    "meta": {
+      "alias": "일성",
+      "gender": "남자",
+      "nationality": "대한민국",
+      "occupation": "암살자 / 청부업자",
+      "affiliation": "미소속",
+      "relations": "카틀라 박(표적), 이브 마카로(적대)",
+      "status": "사망",
+      "tattoo": "없음"
+    },
+    "bio": "루스카 로마의 정식 킬러로 데뷔한 이브 마카로의 첫 실전 임무에서 격돌하는 실력파 암살자. 경호 대상인 카틀라 박을 납치·제거하기 위해 정예 부하들을 이끌고 클럽을 기습한다. 불필요한 말이나 과장된 움직임 없이 절제된 동선과 묵직한 타격감을 앞세운 정통 근접 무술의 고수로, 좁은 클럽 공간에서 이브를 벼랑 끝까지 몰아붙이며 극 초반부의 강렬한 액션 하이라이트를 장식한다."
+  },
+  {
+    "id": "javier-macarro",
+    "name": "하비에르 마카로",
+    "enName": "Javier Macarro",
+    "actor": "데이비드 카스타녜다",
+    "appearances": [5],
+    "faction": "루스카 로마",
+    "quoteEn": "Protect your sister, no matter what.",
+    "quoteKo": "무슨 일이 있어도 네 동생을 지켜라.",
+    "cardImg": "Card5/Javier.jpg",
+    "images": [
+      "JohnWick/Javier/Javier.jpg"
+    ],
+    "meta": {
+      "alias": "하비에르",
+      "gender": "남자",
+      "nationality": "미국",
+      "occupation": "전직 암살자",
+      "affiliation": "루스카 로마 (탈퇴)",
+      "relations": "이브 마카로(딸), 레나(딸), 챈슬러 의장(적대)",
+      "status": "사망",
+      "tattoo": "손목에 새겨진 암살 교단 '컬트'의 상징 문신 (과거 교단에서 이탈한 출신 성분을 증명하는 표식)"
+    },
+    "bio": "주인공 이브 마카로와 레나의 아버지이자, 과거 암살자 조직에서 활약했던 전직 킬러. 가족과 함께 피의 세계를 떠나 평범한 삶을 살고자 했으나, 비밀 암살 교단 '컬트'의 챈슬러 의장이 보낸 자객들의 기습을 받게 된다. 압도적인 수적 열세 속에서도 어린 두 딸을 탈출시키기 위해 홀로 사투를 벌이다 장렬한 최후를 맞이하며, 그의 죽음은 훗날 이브가 복수의 화신으로 거듭나는 결정적인 계기가 된다."
+  },
+  {
+    "id": "katla-park",
+    "name": "카틀라 박",
+    "enName": "Katla Park",
+    "actor": "최수영",
+    "appearances": [5],
+    "faction": "독립 / 보호 대상",
+    "quoteEn": "I don't know what's happening, just get me out of here.",
+    "quoteKo": "무슨 일인지는 모르겠지만, 당장 여기서 나가게 해줘.",
+    "cardImg": "Card5/CarlaPark.jpg",
+    "images": [
+      "JohnWick/CarlaPark/CarlaPark.jpg"
+    ],
+    "meta": {
+      "alias": "카틀라 박",
+      "gender": "여자",
+      "nationality": "대한민국",
+      "occupation": "재벌 상속녀 / VIP",
+      "affiliation": "루스카 로마 의뢰인",
+      "relations": "이브 마카로(경호원), 일성(추격자)",
+      "status": "생존",
+      "tattoo": "없음"
+    },
+    "bio": "루스카 로마의 핵심 협력자 가문 출신이자, 정식 암살자로 거듭난 이브 마카로가 첫 실전 임무에서 경호를 맡게 된 한국인 VIP. 화려한 클럽에서 시간을 보내던 중 그녀를 납치·제거하려는 킬러 일성 일당의 기습을 받아 절체절명의 위기에 처한다. 아수라장이 된 현장 속에서도 이브의 지시를 침착하게 따르며 사투 끝에 무사히 생존하고, 이브의 실전 데뷔전을 완성시키는 결정적 계기가 된다."
+  }
+]
