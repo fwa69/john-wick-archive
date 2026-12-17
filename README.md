@@ -1,44 +1,58 @@
-# John Wick Series Archive (Movies Web Project)
+# John Wick Series Archive
 
-영화 **〈존 윅(John Wick)〉 시리즈(Chapter 1 ~ 4)**의 세계관, 작품별 개요 및 흥행 정보, 주요 등장인물 프로필을 소개하고 관람객 리뷰와 AI 클린봇 기능을 제공하는 풀스택 웹 프로젝트입니다.
-
----
-
-## 💡 주요 기능 및 구성
-* **시리즈별 아카이브 (`johnwick1.html` ~ `johnwick4.html`):** 각 챕터별 이미지 슬라이더, 영화 개요 및 줄거리, 국내 흥행 기록, 주요 등장인물 카드 그리드를 제공합니다.
-* **시네마틱 페이지 전환 (`script.js`):** 메인 화면(`index.html`)에서 각 챕터 카드를 클릭하면 GIF 기반 시네마틱 오버레이(`ACCESSING ARCHIVE...`) 전환 연출 후 해당 페이지로 이동합니다.
-* **등장인물 상세 프로필 (24개 캐릭터 페이지):** 존 윅, 윈스턴, 카론, 케인, 아키라, 그라몽 후작, 산티노 등 시리즈 주요 인물별 명대사(영문/국문), 소속·직업·관계·생존 여부, 상세 배경 설명 및 스틸컷을 제공합니다.
-* **콘티넨탈 멤버십 & AI 클린봇 리뷰 (`React` + `TensorFlow.js` + `Backend`):**
-  * 회원가입(`signup.html`) 및 로그인(`login.html`) UI 제공
-  * React 기반 리뷰 게시판(`/api/reviews`) 연동 및 **TensorFlow.js Toxicity 모델**을 활용한 실시간 악플·비속어 사전 차단 기능 구현
-* **CI/CD 및 배포 환경:** GitHub Actions(`docker-ci.yml`) 기반 Docker 빌드 파이프라인 및 GitHub Pages 배포 구성
+존 윅 1~4편과 《발레리나(Ballerina)》까지 이어지는 세계관을 탐색할 수 있는 인터랙티브 웹 아카이브입니다.  
+무거운 외부 프레임워크나 불필요한 의존성을 덜어내고, 정적 웹 기반의 빠른 로딩과 세계관 몰입형 UI/UX에 집중해 구성했습니다.
 
 ---
 
-## 🛠️ 기술 스택
-* **Frontend:** HTML5, CSS3, Vanilla JavaScript, React 18 (CDN/Babel), TensorFlow.js (`@tensorflow-models/toxicity`)
-* **Backend:** Node.js / Express 스타일 MVC 구조 (`models`, `controllers`, `routes`), MongoDB 연동 (`User`, `Project`, `Review` 모델)
-* **DevOps & Deploy:** Docker, GitHub Actions CI/CD, GitHub Pages
+## 주요 기능
+
+* **시리즈 랜딩 아카이브 (`index.html`)**
+  * 1~5편(발레리나 포함) 포스터 카드 그리드 제공 및 카드 호버 시 헤더 프리뷰 전환
+  * 작품 선택 시 4초 시네마틱 GIF 전환 오버레이 제공(`SKIP >>` 버튼으로 즉시 이동 가능)
+* **챕터별 인물 아카이브 (`johnwick1.html` ~ `johnwick5.html`)**
+  * `data/characters.json` 데이터를 기반으로 각 작품 등장 인물 목록 렌더링
+  * 인물 검색 및 세력(`faction`) 필터링 지원
+* **인물 상세 프로필 (`character.html`)**
+  * 쿼리 파라미터(`?id=...`)로 선택한 인물의 원문/번역 대사, 기본 정보(`meta`), 갤러리 이미지, 상세 바이오(`bio`) 출력
+* **콘티넨탈 현상금 보드 & 인물 관계도**
+  * **Continental Bounty Board:** 코드네임, 챕터, 현상금 등급, 한줄 감상평을 `localStorage`에 저장·필터·삭제할 수 있는 세계관 컨셉 리뷰 보드
+  * **Syndicate Relationship Map:** `characters.json`의 등장 편수, 소속, 관계(`relations`) 데이터를 바탕으로 인물 간 연결을 탐색하고 상세 페이지로 이동하는 인터랙티브 뷰
 
 ---
 
-## 📁 프로젝트 폴더 구조
+## 프로젝트 구조
+
 ```text
-├── .github/workflows/
-│   └── docker-ci.yml         # Docker 빌드 자동화 워크플로우
-├── backend/
-│   ├── models/               # 데이터 스키마 (User.js, Project.js, Review.js)
-│   ├── controllers/          # 비즈니스 로직 처리 컨트롤러
-│   └── routes/               # API 라우팅 정의
-├── frontend/
-│   ├── index.html            # 메인 아카이브 진입 및 React·AI 리뷰 시스템 페이지
-│   ├── johnwick1~4.html      # 시리즈 챕터 1~4 작품 소개 및 인물 카드 페이지
-│   ├── JohnWick.html 등      # 주요 등장인물 24인 개별 상세 프로필 페이지
-│   ├── login.html / signup.html # 콘티넨탈 테마 로그인·회원가입 페이지
-│   ├── script.js             # 카드 호버 미리보기 및 시네마틱 GIF 전환 로직
-│   ├── style.css / style1.css / style2.css # 메인·챕터·인물 페이지 전용 스타일시트
-│   ├── Card1~4/              # 챕터별 슬라이더 및 인물 카드 썸네일 이미지
-│   ├── JohnWick/             # 등장인물별 상세 스틸컷 폴더 (24개 인물)
-│   ├── image/                # 메인 챕터 대표 이미지
-│   └── video/ & gif/         # 시네마틱 전환용 GIF 리소스
-└── CNAME                     # 커스텀 도메인 설정
+frontend/
+├── index.html            # 메인 랜딩 페이지, 현상금 보드 & 인물 관계도
+├── johnwick1.html        # Chapter 1 인물 아카이브
+├── johnwick2.html        # Chapter 2 인물 아카이브
+├── johnwick3.html        # Chapter 3 인물 아카이브
+├── johnwick4.html        # Chapter 4 인물 아카이브
+├── johnwick5.html        # Chapter 5: Ballerina 인물 아카이브
+├── character.html        # 인물 상세 페이지
+├── style.css             # 레이아웃, 카드 비율 및 스타일 정의
+├── script.js             # 카드 이벤트, 스크롤 제어, 시네마틱 전환 로직
+├── data/
+│   └── characters.json   # 1~5편 및 발레리나 캐릭터 데이터
+├── image/                # 포스터 및 캐릭터 카드/상세 이미지
+└── video/                # 시네마틱 전환용 GIF 에셋
+
+설계 및 개선 포인트
+데이터 드리븐 구조: 인물 정보를 characters.json으로 일원화해 신규 캐릭터(발레리나 출연진 등) 추가와 챕터별 필터링을 손쉽게 확장할 수 있도록 구성했습니다.
+
+경량 프론트엔드 전환: 초기 검토하던 무거운 클라이언트 모델·리뷰 구조를 걷어내고, 정적 페이지 + localStorage 기반으로 반응 속도와 유지보수성을 높였습니다.
+
+사용자 흐름 고려: 시네마틱 전환 연출에 SKIP >> 버튼을 두고 뒤로 가기 복귀 시 오버레이 잔상을 초기화해 반복 탐색 시 불편함을 줄였습니다.
+
+실행 방법
+fetch()로 data/characters.json을 불러오므로, 파일 직접 열기(file://) 대신 로컬 웹 서버 환경에서 실행하는 것을 권장합니다.
+
+VS Code: Live Server 확장 프로그램으로 index.html 실행
+
+Python:
+
+Bash
+cd frontend
+python -m http.server 5500
