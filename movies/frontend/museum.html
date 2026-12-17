@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JohnWick Museum</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .museum-section {
+      max-width: 1520px;
+      width: 96%;
+      margin: 28px auto 64px;
+      padding: 28px;
+      background: #181818;
+      border: 1px solid #2c2c2c;
+      border-radius: 12px;
+    }
+
+    .museum-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2e2e2e;
+    }
+
+    .museum-title-group h2 {
+      color: #d4af37;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+    }
+
+    .museum-title-group p {
+      color: #9fb3ae;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .museum-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-archive-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #3a3a3a;
+      background: #121212;
+      color: #cbe4de;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-archive-btn:hover {
+      border-color: #d4af37;
+      color: #d4af37;
+    }
+
+    .museum-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .museum-tab-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+      background: transparent;
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .museum-tab-btn.active {
+      background: #d4af37;
+      color: #121212;
+    }
+
+    .exhibit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .exhibit-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: center;
+      background: #121212;
+      border: 1px solid #2b2b2b;
+      border-left: 4px solid #d4af37;
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .exhibit-title {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .exhibit-quote {
+      color: #d4af37;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .spec-list {
+      list-style: none;
+      background: #181818;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: #cbe4de;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .spec-list li + li {
+      margin-top: 4px;
+    }
+
+    .desc-block {
+      color: #cfd9d6;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .desc-block p + p {
+      margin-top: 10px;
+    }
+
+    .desc-label {
+      color: #d4af37;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d0d0d;
+      border: 1px solid #2d2d2d;
+    }
+
+    .slider-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid #d4af37;
+      background: rgba(18, 18, 18, 0.82);
+      color: #d4af37;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .slide-btn:hover {
+      background: #d4af37;
+      color: #121212;
+    }
+
+    .slide-btn.prev {
+      left: 10px;
+    }
+
+    .slide-btn.next {
+      right: 10px;
+    }
+
+    .slider-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid #d4af37;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #d4af37;
+    }
+
+    .slide-counter {
+      color: #9fb3ae;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: #121212;
+      border: 1px solid #2b2b2b;
+      border-radius: 10px;
+      color: #9fb3ae;
+    }
+
+    @media (max-width: 900px) {
+      .exhibit-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="Britz">JohnWick Museum</h1>
+  </header>
+
+  <main>
+    <section class="museum-section">
+      <div class="museum-top">
+        <div class="museum-title-group">
+          <h2 id="museum-section-title">RIDES &amp; COMPANIONS ARCHIVE</h2>
+          <p id="museum-section-desc">시리즈 속 상징적인 탈것과 파트너 기록 아카이브입니다.</p>
+        </div>
+
+        <div class="museum-controls">
+          <a href="main.html" class="back-archive-btn">← SERIES ARCHIVE</a>
+          <div class="museum-tabs" role="tablist" aria-label="박물관 카테고리">
+            <button type="button" class="museum-tab-btn active" data-category="rides" role="tab" aria-selected="true">
+              탈것 &amp; 파트너
+            </button>
+            <button type="button" class="museum-tab-btn" data-category="arsenal" role="tab" aria-selected="false">
+              무기고
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exhibit-list" class="exhibit-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const categoryMeta = {
+        rides: {
+          title: "RIDES & COMPANIONS ARCHIVE",
+          desc: "시리즈 속 상징적인 탈것과 파트너 기록 아카이브입니다."
+        },
+        arsenal: {
+          title: "CONTINENTAL ARSENAL ARCHIVE",
+          desc: "컨티넨탈 세계관의 전술 장비와 시그니처 무기 아카이브입니다."
+        }
+      };
+
+      const museumData = {
+        rides: [
+          {
+            title: "1969 포드 머스탱 (1969 Ford Mustang)",
+            quote: '"전설을 다시 깨운 복수의 발이식"',
+            specs: [
+              "극 중 모델: 1969 포드 머스탱 보스 429 (실제 촬영은 마하 1 커스텀)",
+              "등장: 존 윅 (2014), 존 윅: 리로드 (2017)"
+            ],
+            feature:
+              "다크맨 그레이 컬러에 429 빅블록 V8 엔진과 수동 변속기를 얹은 정통 아메리칸 머슬카입니다.",
+            story:
+              "은퇴한 존 윅이 아끼던 머스탱을 러시아 마피아의 아들이 훔쳐 가면서 킬러 세계로 돌아오는 복수의 서사가 시작됩니다. 2편 오프닝에서 되찾지만 추격전 끝에 반파되며 정비소에 맡겨집니다.",
+            behind:
+              "실제 보스 429는 희소성이 큰 차량이라, 파손 위험이 있는 스턴트 촬영에는 1969년형 마하 1을 개조해 활용했습니다.",
+            images: [
+              "image/rides/mustang-01.gif",
+              "image/rides/mustang-02.jpg",
+              "image/rides/mustang-03.jpg"
+            ]
+          },
+          {
+            title: "1970 쉐보레 쉐빌 SS (1970 Chevrolet Chevelle SS)",
+            quote: '"전설의 복수를 묵묵히 뒷받침한 묵직한 아메리칸 머슬"',
+            specs: [
+              "모델: 1970 쉐보레 쉐빌 SS 396 (Chevrolet Chevelle SS)",
+              "등장: 존 윅 (2014), 존 윅: 리로드 (2017)"
+            ],
+            feature:
+              "묵직한 블랙 바디에 크롬 범퍼와 측면을 가로지르는 'SS(Super Sport)' 엠블럼, 대배기량 V8 엔진이 어우러진 1970년대 정통 아메리칸 머슬카입니다.",
+            story:
+              "머스탱을 도난당한 존 윅에게 정비소 사장 아우렐리오가 선뜻 내어준 차량입니다. 1편 후반부까지 존 윅의 발이 되어주며, 2편 오프닝에서는 빼앗긴 머스탱을 되찾기 위해 적진 한가운데로 돌진하는 추격전의 선봉에 섭니다.",
+            behind:
+              "실제로는 오리지널 SS 모델의 파손을 막기 위해 일반 쉐빌 모델을 기반으로 외관과 파워트레인을 SS 사양으로 개조한 클론(복제) 스턴트카가 촬영에 투입되었습니다.",
+            images: [
+              "image/rides/1970chevelle-01.gif",
+              "image/rides/1970chevelle-02.jpg",
+              "image/rides/1970chevelle-03.jpg"
+            ]
+          },
+          {
+            title: "뉴욕 도심의 흑마 (Black Horse)",
+            quote: '"총알과 오토바이를 뚫고 달린 \'호스-푸(Horse-Fu)\'의 주역"',
+            specs: [
+              "품종: 아메리칸 새들브레드 및 모건 등 특수 훈련된 스턴트 말",
+              "등장: 존 윅 3: 파라벨룸 (2019)"
+            ],
+            feature:
+              "총성과 카메라 소음, 도심 소란에도 놀라지 않도록 훈련된 준마로, 말의 뒷발질과 근접 합이 어우러진 액션이 특징입니다.",
+            story:
+              "파문(Excommunicado) 직후 킬러들에게 쫓기던 존 윅이 뉴욕 마구간에서 말쥐띠 드립을 건네며 질주하고, 오토바이 암살자들과 추격전을 벌입니다.",
+            behind:
+              "키아누 리브스가 직접 고난도 승마 액션(말 뒤에서 사격하는 트릭 라이딩 등)을 소화했으며, 아스팔트 위에서 말의 발굽을 보호하기 위해 실제 도로 전체에 특수 고무 패드를 깔았습니다.",
+            images: [
+              "image/rides/horse-01.gif",
+              "image/rides/horse-02.jpg",
+              "image/rides/horse-03.jpg"
+            ]
+          },
+          {
+            title: "야마하 MT-09 (Yamaha MT-09)",
+            quote: '"질주하는 다리 위, 칼날을 피하며 달린 하이퍼 네이키드 바이크"',
+            specs: [
+              "모델: 야마하 MT-09 (북미 초기형 모델명 FZ-09)",
+              "등장: 존 윅 3: 파라벨룸 (2019)"
+            ],
+            feature:
+              "'토크의 마스터(Master of Torque)'라는 이름에 걸맞은 847cc 3기통 엔진을 얹은 경량 하이퍼 네이키드 바이크로, 올블랙 컬러와 날렵한 기동성이 돋보입니다.",
+            story:
+              "뉴욕 콘티넨탈 호텔로 향하던 존 윅이 베라자노 내로스 다리 위에서 제로의 암살자들로부터 바이크를 빼앗아 타고, 시속 100km가 넘는 속도 속에서 장검을 휘두르는 킬러들과 치열한 근접 추격전을 벌입니다.",
+            behind:
+              "한국 영화 《악녀》의 오토바이 액션 신에서 영감을 받아 탄생한 장면으로, 실제 주행 촬영과 함께 배우의 안전과 역동적인 카메라 워킹을 위해 엔진을 나무와 유리섬유 모형으로 교체해 가볍게 만든 특수 촬영용 바이크 리그가 동원되었습니다.",
+            images: [
+              "image/rides/mt09-1.gif",
+              "image/rides/mt09-2.jpg",
+              "image/rides/mt09-3.jpg"
+            ]
+          },
+          {
+            title: "1971 플리머스 바라쿠다 (1971 Plymouth Barracuda)",
+            quote: '"문짝이 뜯긴 채 파리 개선문을 질주한 최후의 머슬카"',
+            specs: [
+              "모델: 1971 플리머스 바라쿠다 ('Cuda)",
+              "등장: 존 윅 4 (2023)"
+            ],
+            feature:
+              "강렬한 패스트백 실루엣과 낮은 차체 비율이 돋보이는 1970년대 초 아메리칸 포니·머슬카로, 거친 도심 추격과 드리프트 액션에 특화된 차체를 갖췄습니다.",
+            story:
+              "사크레쾨르 대성당으로 향하던 존 윅이 파리 도심에서 킬러의 차량을 빼앗아 탑승합니다. 추격전 도중 문짝이 뜯겨 나간 상태에서도 차체로 적을 들이받고 360도 드리프트를 하며 총격을 가하는 파리 개선문 액션의 핵심 병기로 활약합니다.",
+            behind:
+              "키아누 리브스가 촬영 9개월 전부터 특수 스턴트 드라이빙 훈련을 받아, 실제로 문짝이 없는 차를 몰며 180도·360도 회전과 동시에 재장전 및 사격 연기를 대역 없이 직접 소화했습니다.",
+            images: [
+              "image/rides/1971Plymouth-01.gif",
+              "image/rides/1971Plymouth-02.jpg",
+              "image/rides/1971Plymouth-03.jpg"
+            ]
+          }
+        ],
+        arsenal: [
+          {
+            title: "코해리 암스 CA-415 (Coharie Arms CA-415)",
+            quote: '"비고의 은신처를 초토화한 단축형 택티컬 카빈"',
+            specs: [
+              "모델: 코해리 암스 CA-415 (Coharie Arms CA-415 / HK416 클론 모델)",
+              "등장: 존 윅 (2014)"
+            ],
+            feature:
+              "독일 H&K사의 명총 HK416을 기반으로 제작된 5.56mm 반자동 카빈 소총으로, 10.5인치 단축형 총열(SBR)에 EOTech 홀로그램 조준경, 전술 라이트, 수직 손잡이를 장착해 실내 근접전(CQB)에 최적화되었습니다.",
+            story:
+              "레드 서클 클럽에서 요세프를 놓친 존 윅이 비고 타라소프의 비밀 금고(Little Russia 교회 지하)를 기습하고, 후반부 부두 추격전 직전 비고의 경호 병력을 제압할 때 주력으로 사용한 돌격소총입니다.",
+            behind:
+              "실제 독일제 HK416은 민간 및 영화 소품용으로 구하기 매우 까다로웠기 때문에, 제작진은 외형과 작동 방식이 동일한 미국 코해리 암스(Coharie Arms)의 CA-415 모델을 공수해 커스텀 파츠를 장착하여 촬영했습니다.",
+            images: [
+              "image/arsenal/ca415-01.gif",
+              "image/arsenal/ca415-02.jpg",
+              "image/arsenal/ca415-03.jpg"
+            ]
+          },
+          {
+            title: "글록 17 컴뱃 마스터 (TTI Glock 17 Combat Master)",
+            quote: '"소믈리에가 추천한 \'오스트리아산\' 스탠다드 커스텀 권총"',
+            specs: [
+              "모델: 타란 택티컬 이노베이션 글록 17 컴뱃 마스터 (TTI Glock 17 Combat Master)",
+              "등장: 존 윅: 리로드 (2017)"
+            ],
+            feature:
+              "표준 9mm 권총인 글록 17을 타란 택티컬(Taran Tactical)에서 사격 경기용 수준으로 정밀 튜닝한 모델입니다. 슬라이드 경량화 컷아웃 사이로 보이는 브론즈(금빛) 총열, 확장 탄창 범퍼, 하이 그립 스티플링 가공이 시그니처입니다.",
+            story:
+              "로마 콘티넨탈 호텔의 무기 소믈리에에게 정찬 코스를 주문하듯 추천받아 손에 넣은 권총입니다. 글록 34·26과 함께 로마 카타콤 탈출전과 뉴욕 복귀 이후의 치열한 근접전에서 기민한 속사와 완벽한 제압력을 발휘합니다.",
+            behind:
+              "배우 키아누 리브스가 실제 실탄 사격 훈련을 받았던 타란 버틀러(Taran Butler)의 커스텀 총기가 영화에 정식 채택되면서, 표준 사이즈인 글록 17 버전 역시 사격 팬들 사이에서 폭발적인 인기를 얻었습니다.",
+            images: [
+              "image/arsenal/glock17-01.gif",
+              "image/arsenal/glock17-02.jpg",
+              "image/arsenal/glock17-03.jpg"
+            ]
+          },
+          {
+            title: "알렉산드르 아파나시예프의 러시아 민담집 (Russian Folk Tales)",
+            quote: '"총알 한 발 없이 거구의 암살자를 제압한 도서관의 흉기"',
+            specs: [
+              "물품: 1864년판 《러시아 민담집(Russian Folk Tales)》 하드커버 양장본",
+              "등장: 존 윅 3: 파라벨룸 (2019)"
+            ],
+            feature:
+              "두껍고 단단한 가죽·양장 제본으로 마감된 고서로, 평범한 책이지만 존 윅의 손에 쥐어지는 순간 타격기와 관절기 도구로 변모하는 즉흥 무기(Improvised Weapon)입니다.",
+            story:
+              "'파문(Excommunicado)' 카운트다운이 끝나기 직전, 뉴욕 공립 도서관에서 숨겨둔 십자가와 표식을 꺼내려던 존 윅을 기습한 거구의 암살자 어니스트(키 222cm)를 상대로 이 책을 집어 들어 턱과 안면을 가격하고 제압합니다.",
+            behind:
+              "책 속에는 존 윅의 과거(루스카 로마 소속 시절의 본명 '자르다니 요보노비치')를 증명하는 묵주 십자가와 피의 표식(Marker)이 숨겨져 있었으며, 제작진은 배우의 안전과 실제 타격감을 모두 살리기 위해 특수 제작된 고무·폼 소재의 더미 북을 함께 사용해 촬영했습니다.",
+            images: [
+              "image/arsenal/book-01.gif",
+              "image/arsenal/book-02.jpg",
+              "image/arsenal/book3.jpeg"
+            ]
+          },
+          {
+            title: "레밍턴 모델 1875 (Remington Model 1875)",
+            quote: '"서부 개척 시대의 고전 리볼버를 21세기 근접 격투로 되살린 총기"',
+            specs: [
+              "모델: 레밍턴 모델 1875 싱글 액션 아미 리볼버 (Remington Model 1875 Single Action Army)",
+              "등장: 존 윅 3: 파라벨룸 (2019)"
+            ],
+            feature:
+              "19세기 미국 서부 시대를 대표하는 6연발 싱글 액션 리볼버로, 화려한 니켈 도금 바디와 나무 그립이 특징입니다. 한 발을 쏠 때마다 엄지로 공이치기(해머)를 직접 당겨야 하는 고전적인 구조를 가지고 있습니다.",
+            story:
+              "'파문(Excommunicado)' 직후 암살자들에게 쫓기던 존 윅이 뉴욕 차이나타운의 한 골동품 매장에 침입해 진열장 속에서 여러 고전 리볼버의 부품을 즉석에서 조립해 완성합니다. 이후 뒤쫓아 온 암살자들과의 치열한 근접 백병전(투척용 나이프·도끼 격투 신) 속에서 단 한 발의 치명타를 날리는 데 사용됩니다.",
+            behind:
+              "세르조 레오네 감독의 명작 《석양의 무법자(The Good, the Bad and the Ugly)》에서 일라이 월러치가 총포상에서 여러 리볼버의 부품을 맞춰 소리를 들어보며 조립하던 전설적인 장면을 오마주한 신입니다.",
+            images: [
+              "image/arsenal/remington1875-01.gif",
+              "image/arsenal/remington1875-02.jpg",
+              "image/arsenal/remington1875-03.jpg"
+            ]
+          },
+          {
+            title: "TTI 드라카리스 Gen-12 / 드래곤 브레스 샷건 (Dracarys Gen-12)",
+            quote: '"파리의 어둠을 불꽃으로 찢어발긴 탑다운 원테이크 액션의 주역"',
+            specs: [
+              "모델: 타란 택티컬 이노베이션 & 제네시스 암스 드라카리스 Gen-12 (TTI JW4 Dracarys Gen-12 / 12게이지 소이탄 '드래곤 브레스' 장전)",
+              "등장: 존 윅 4 (2023)"
+            ],
+            feature:
+              "AR-15 플랫폼을 기반으로 설계된 12게이지 박스 탄창식 반자동 산탄총입니다. 마그네슘 파편이 발화하며 거대한 화염과 불꽃을 뿜어내는 특수 소이탄 '드래곤 브레스(Dragon's Breath)'를 장전해 압도적인 파괴력과 시각적 충격을 선사합니다.",
+            story:
+              "사크레쾨르 대성당 결투장으로 향하던 존 윅이 파리의 낡은 아파트 건물 내부에서 몰려오는 킬러들을 상대로 사용합니다. 방과 복도를 넘나들며 격발할 때마다 뿜어져 나오는 화염이 어두운 실내를 순식간에 붉게 물들이며 적들을 제압합니다.",
+            behind:
+              "천장에서 수직으로 내려다보는 시점(Top-Down View)의 롱테이크 촬영 기법은 인디 슈팅 게임 《홍콩 매서커(The Hong Kong Massacre)》에서 영감을 받았으며, 안전을 위해 실제 소이탄 대신 VFX 화염 효과와 스턴트 팀의 화염 방호 연기를 결합해 완성했습니다.",
+            images: [
+              "image/arsenal/dracarys-01.gif",
+              "image/arsenal/dracarys-02.jpg",
+              "image/arsenal/dracarys-03.jpg"
+            ]
+          }
+        ]
+      };
+
+      const exhibitList = document.getElementById("exhibit-list");
+      const sectionTitle = document.getElementById("museum-section-title");
+      const sectionDesc = document.getElementById("museum-section-desc");
+      const tabButtons = document.querySelectorAll(".museum-tab-btn");
+      let currentCategory = "rides";
+
+      function renderExhibits(category) {
+        currentCategory = category;
+        const meta = categoryMeta[category] || { title: "", desc: "" };
+        sectionTitle.textContent = meta.title;
+        sectionDesc.textContent = meta.desc;
+
+        const items = museumData[category] || [];
+        if (items.length === 0) {
+          exhibitList.innerHTML = `
+            <div class="empty-state">
+              <p>무기고 전시 데이터를 준비 중입니다.</p>
+            </div>
+          `;
+          return;
+        }
+
+        exhibitList.innerHTML = items.map((item, idx) => {
+          const imgs = item.images && item.images.length ? item.images : [""];
+          return `
+            <article class="exhibit-card" data-index="${idx}" data-slide="0">
+              <div class="exhibit-info">
+                <h3 class="exhibit-title">${item.title}</h3>
+                <p class="exhibit-quote">${item.quote}</p>
+                <ul class="spec-list">
+                  ${(item.specs || []).map((spec) => `<li>• ${spec}</li>`).join("")}
+                </ul>
+                <div class="desc-block">
+                  ${item.feature ? `<p><span class="desc-label">특징:</span> ${item.feature}</p>` : ""}
+                  ${item.story ? `<p><span class="desc-label">서사:</span> ${item.story}</p>` : ""}
+                  ${item.behind ? `<p><span class="desc-label">비하인드:</span> ${item.behind}</p>` : ""}
+                </div>
+              </div>
+
+              <div class="slider-box">
+                <div class="slider-viewport">
+                  <img src="${imgs[0]}" alt="${item.title} 스틸컷 1" class="slider-img" />
+                  ${imgs.length > 1 ? `
+                    <button type="button" class="slide-btn prev" aria-label="이전 이미지">‹</button>
+                    <button type="button" class="slide-btn next" aria-label="다음 이미지">›</button>
+                  ` : ""}
+                </div>
+                <div class="slider-footer">
+                  <div class="slider-dots">
+                    ${imgs.map((_, i) => `
+                      <button
+                        type="button"
+                        class="dot ${i === 0 ? "active" : ""}"
+                        data-dot="${i}"
+                        aria-label="${i + 1}번째 이미지 보기"
+                      ></button>
+                    `).join("")}
+                  </div>
+                  <span class="slide-counter">1 / ${imgs.length}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function updateSlide(card, nextIndex) {
+        const cardIndex = Number(card.dataset.index);
+        const item = museumData[currentCategory]?.[cardIndex];
+        if (!item || !item.images?.length) return;
+
+        const total = item.images.length;
+        const safeIndex = ((nextIndex % total) + total) % total;
+
+        card.dataset.slide = String(safeIndex);
+        const imgEl = card.querySelector(".slider-img");
+        imgEl.src = item.images[safeIndex];
+        imgEl.alt = `${item.title} 스틸컷 ${safeIndex + 1}`;
+
+        card.querySelectorAll(".dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === safeIndex);
+        });
+
+        const counterEl = card.querySelector(".slide-counter");
+        if (counterEl) {
+          counterEl.textContent = `${safeIndex + 1} / ${total}`;
+        }
+      }
+
+      exhibitList.addEventListener("click", (e) => {
+        const card = e.target.closest(".exhibit-card");
+        if (!card) return;
+        const current = Number(card.dataset.slide || 0);
+
+        if (e.target.classList.contains("prev")) {
+          updateSlide(card, current - 1);
+        } else if (e.target.classList.contains("next")) {
+          updateSlide(card, current + 1);
+        } else if (e.target.classList.contains("dot")) {
+          updateSlide(card, Number(e.target.dataset.dot));
+        }
+      });
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          renderExhibits(btn.dataset.category);
+        });
+      });
+
+      renderExhibits("rides");
+    })();
+  </script>
+
+  <button id="top-btn" title="Go to top">⬆ TOP</button>
+  <script src="script.js"></script>
+</body>
+</html>
